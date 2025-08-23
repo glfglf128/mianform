@@ -2704,29 +2704,7 @@ namespace ISITnetTool
         }
         private DataTable ReadDataFromCSV(string filePath)
         {
-            DataTable dataTable = new DataTable();
-            try
-            {
-                string[] csvLines = File.ReadAllLines(filePath);
-                if (csvLines.Length > 0)
-                {
-                    string[] columnNames = csvLines[0].Split(',');
-                    foreach (string columnName in columnNames)
-                    {
-                        dataTable.Columns.Add(columnName.Trim());
-                    }
-                    for (int i = 1; i < csvLines.Length; i++)
-                    {
-                        string[] values = csvLines[i].Split(',');
-                        dataTable.Rows.Add(values);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error reading CSV data: {ex.Message}");
-            }
-            return dataTable;
+            return CsvReader.ReadDataFromCSV(filePath);
         }
         private void ExportToCSV(DataTable data, string filePath)
         {
