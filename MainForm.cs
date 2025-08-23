@@ -732,12 +732,12 @@ namespace ISITnetTool
             {
                 dr = dt.Rows[i];
                 lv.Items.Add(dr[0].ToString().Trim());
-                lv.AutoResizeColumns(ColumnHeaderAutoResizeStyle.HeaderSize);
                 for (j = 1; j < ColCount; j++)
                 {
                     lv.Items[i].SubItems.Add((string)dr[j].ToString().Trim());
                 }
             }
+            lv.AutoResizeColumns(ColumnHeaderAutoResizeStyle.HeaderSize);
             lv.EndUpdate();
         }
         class ListViewNF : System.Windows.Forms.ListView
