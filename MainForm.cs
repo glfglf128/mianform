@@ -615,7 +615,7 @@ namespace ISITnetTool
         {
             bool bFlag = false;
             bool Result = true;
-            Regex regex = new Regex("^[0-9]{1,3}.[0-9]{1,3}.[0-9]{1,3}.[0-9]{1,3}$");
+            Regex regex = new Regex(@"^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$");
             bFlag = regex.IsMatch(strLocalIP);
             if (bFlag == true)
             {
