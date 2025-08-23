@@ -174,6 +174,41 @@ namespace ISITnetTool
         }
         #endregion
 
+        private static void SetParityText(ComboBox box, byte parity)
+        {
+            switch (parity)
+            {
+                case 1:
+                    box.Text = "奇校验";
+                    break;
+                case 2:
+                    box.Text = "偶校验";
+                    break;
+                default:
+                    box.Text = "无校验";
+                    break;
+            }
+        }
+
+        private static void SetBaudRateText(ComboBox box, byte code)
+        {
+            string[] rates = { "1200", "2400", "4800", "9600", "14400", "19200", "38400", "56000", "57600", "115200" };
+            if (code >= 0 && code < rates.Length)
+            {
+                box.Text = rates[code];
+            }
+        }
+
+        private static void SetHexText(TextBox box, byte[] data, int length)
+        {
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < length; i++)
+            {
+                sb.AppendFormat("{0:X2} ", data[i]);
+            }
+            box.Text = sb.ToString();
+        }
+
         //委托函数解网络接收数据包
         private void UnpackString(byte[] bytes)
         {
@@ -378,89 +413,21 @@ namespace ISITnetTool
                     else { checkBox14.Checked = false; }
                     //投影1串口数据
                     //投影1上课联动选项
-                    if (s.appParam.Ctrl_str.Proj_1_str.ClassLinkage == 1)
-                    {
-                        checkBox15.Checked = true;
-                    }
-                    else
-                    {
-                        checkBox15.Checked = false;
-                    }
+                    checkBox15.Checked = s.appParam.Ctrl_str.Proj_1_str.ClassLinkage == 1;
                     //投影1上课联动秒数
                     textBox46.Text = s.appParam.Ctrl_str.Proj_1_str.ClassLinkageSec.ToString();
                     //投影1校验位
-                    switch (s.appParam.Ctrl_str.Proj_1_str.ParityCheck)
-                    {
-                        case 0:
-                            comboBox14.Text = "无校验";
-                            break;
-                        case 1:
-                            comboBox14.Text = "奇校验";
-                            break;
-                        case 2:
-                            comboBox14.Text = "偶校验";
-                            break;
-                    }
+                    SetParityText(comboBox14, s.appParam.Ctrl_str.Proj_1_str.ParityCheck);
                     //投影1波特率
-                    switch (s.appParam.Ctrl_str.Proj_1_str.BaudRate)
-                    {
-
-                        case 0:
-                            comboBox13.Text = "1200";
-                            break;
-                        case 1:
-                            comboBox13.Text = "2400";
-                            break;
-                        case 2:
-                            comboBox13.Text = "4800";
-                            break;
-                        case 3:
-                            comboBox13.Text = "9600";
-                            break;
-                        case 4:
-                            comboBox13.Text = "14400";
-                            break;
-                        case 5:
-                            comboBox13.Text = "19200";
-                            break;
-                        case 6:
-                            comboBox13.Text = "38400";
-                            break;
-                        case 7:
-                            comboBox13.Text = "56000";
-                            break;
-                        case 8:
-                            comboBox13.Text = "57600";
-                            break;
-                        case 9:
-                            comboBox13.Text = "115200";
-                            break;
-
-                    }
+                    SetBaudRateText(comboBox13, s.appParam.Ctrl_str.Proj_1_str.BaudRate);
                     //投影1串口数据1
-                    this.textBox49.Text = "";
-                    for (int i = 0; i < s.appParam .Ctrl_str.Proj_1_str.SerialData_1_len; i++)
-                    {
-                        textBox49.Text += s.appParam.Ctrl_str.Proj_1_str.SerialData_1[i].ToString("X2") + " ";
-                    }
-                    //投影1串口数据
-                    this.textBox50.Text = "";
-                    for (int i = 0; i < s.appParam.Ctrl_str.Proj_1_str.SerialData_2_len; i++)
-                    {
-                        textBox50.Text += s.appParam.Ctrl_str.Proj_1_str.SerialData_2[i].ToString("X2") + " ";
-                    }
+                    SetHexText(textBox49, s.appParam.Ctrl_str.Proj_1_str.SerialData_1, s.appParam.Ctrl_str.Proj_1_str.SerialData_1_len);
+                    //投影1串口数据2
+                    SetHexText(textBox50, s.appParam.Ctrl_str.Proj_1_str.SerialData_2, s.appParam.Ctrl_str.Proj_1_str.SerialData_2_len);
                     //投影1串口数据3
-                    this.textBox47.Text = "";
-                    for (int i = 0; i < s.appParam.Ctrl_str.Proj_1_str.SerialData_3_len; i++)
-                    {
-                        textBox47.Text += s.appParam.Ctrl_str.Proj_1_str.SerialData_3[i].ToString("X2") + " ";
-                    }
+                    SetHexText(textBox47, s.appParam.Ctrl_str.Proj_1_str.SerialData_3, s.appParam.Ctrl_str.Proj_1_str.SerialData_3_len);
                     //投影1串口数据4
-                    this.textBox48.Text = "";
-                    for (int i = 0; i < s.appParam.Ctrl_str.Proj_1_str.SerialData_4_len; i++)
-                    {
-                        textBox48.Text += s.appParam.Ctrl_str.Proj_1_str.SerialData_4[i].ToString("X2") + " ";
-                    }
+                    SetHexText(textBox48, s.appParam.Ctrl_str.Proj_1_str.SerialData_4, s.appParam.Ctrl_str.Proj_1_str.SerialData_4_len);
 
                     //投影2串口数据
                     //投影2上课联动选项
