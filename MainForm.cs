@@ -161,6 +161,11 @@ namespace ISITnetTool
         }
         private void UnpackString(byte[] bytes)
         {
+            if (bytes.Length < 7)
+            {
+                Console.WriteLine($"Received data length {bytes.Length} is less than 7.");
+                return;
+            }
             if (DEV_listView.InvokeRequired == true)
             {
                 this.Invoke(appendStringCallback, bytes);
