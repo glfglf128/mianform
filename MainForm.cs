@@ -29,6 +29,7 @@ namespace ISITnetTool
         AppendStringCallback appendStringCallback;
         private int port = 8014;
         private UdpClient udpClient;
+        private volatile bool cancelRequested = false;
         private static readonly Dictionary<string, byte> parityMap = new Dictionary<string, byte>
         {
             { "奇校验", 1 },
@@ -89,21 +90,23 @@ namespace ISITnetTool
         }
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
         {
+            cancelRequested = true;
             udpClient.Close();
         }
         private void ReceiveData()
         {
             udpClient = new UdpClient(port);
             IPEndPoint remote = null;
-            while (true)
+            while (!cancelRequested)
             {
                 try
                 {
                     byte[] bytes = udpClient.Receive(ref remote);
                     UnpackString(bytes);
                 }
-                catch
+                catch (Exception ex)
                 {
+                    Console.WriteLine(ex.Message);
                     break;
                 }
             }
