@@ -445,55 +445,7 @@ namespace ISITnetTool
                 if (FrameHead[0] == 0xaa && FrameHead[1] == 0xbb && FrameHead[2] == 0xcc && FrameHead[3] == 0xdd && FrameHead[4] == 0x83)
                 {
                     var s = StructHelper.ByteToStuct<RecordParamPackType>(bytes);
-                    if (s.RecordParam.R_RecordUartSwitch == 1)
-                    {
-                        checkBox27.Checked = true;
-                    }
-                    else
-                    {
-                        checkBox27.Checked = false;
-                    }
-                    if (s.RecordParam.R_ClassLinkage == 1)
-                    {
-                        checkBox29.Checked = true;
-                    }
-                    else
-                    {
-                        checkBox29.Checked = false;
-                    }
-                    textBox158.Text = s.RecordParam.R_ClassLinkageSec.ToString();
-                    if (s.RecordParam.R_ClassfinishLinkage == 1)
-                    {
-                        checkBox28.Checked = true;
-                    }
-                    else
-                    {
-                        checkBox28.Checked = false;
-                    }
-                    SetParityText(comboBox30, s.RecordParam.R_ParityCheck);
-                    SetBaudRateText(comboBox29, s.RecordParam.R_BaudRate);
-                    SetHexText(textBox156, s.RecordParam.R_PowON_Data, s.RecordParam.R_PowON_Data_len <= 32 ? s.RecordParam.R_PowON_Data_len : 0);
-                    SetHexText(textBox157, s.RecordParam.R_PowOFF_Data, s.RecordParam.R_PowOFF_Data_len <= 32 ? s.RecordParam.R_PowOFF_Data_len : 0);
-                    SetHexText(textBox159, s.RecordParam.R_Start_Data, s.RecordParam.R_Start_Data_len <= 32 ? s.RecordParam.R_Start_Data_len : 0);
-                    SetHexText(textBox160, s.RecordParam.R_Suspend_Data, s.RecordParam.R_Suspend_Data_len <= 32 ? s.RecordParam.R_Suspend_Data_len : 0);
-                    SetHexText(textBox161, s.RecordParam.R_Recovery_Data, s.RecordParam.R_Recovery_Data_len <= 32 ? s.RecordParam.R_Recovery_Data_len : 0);
-                    SetHexText(textBox162, s.RecordParam.R_Stop_Data, s.RecordParam.R_Stop_Data_len <= 32 ? s.RecordParam.R_Stop_Data_len : 0);
-                    SetHexText(textBox167, s.RecordParam.R_StartLive_Data, s.RecordParam.R_StartLive_Data_len <= 32 ? s.RecordParam.R_StartLive_Data_len : 0);
-                    SetHexText(textBox168, s.RecordParam.R_StopLive_Data, s.RecordParam.R_StopLive_Data_len <= 32 ? s.RecordParam.R_StopLive_Data_len : 0);
-                    SetHexText(textBox165, s.RecordParam.R_StartFeedback_Data, s.RecordParam.R_StartFeedback_Data_len <= 32 ? s.RecordParam.R_StartFeedback_Data_len : 0);
-                    SetHexText(textBox166, s.RecordParam.R_SuspendFeedback_Data, s.RecordParam.R_SuspendFeedback_Data_len <= 32 ? s.RecordParam.R_SuspendFeedback_Data_len : 0);
-                    SetHexText(textBox164, s.RecordParam.R_RecoveryFeedback_Data, s.RecordParam.R_RecoveryFeedback_Data_len <= 32 ? s.RecordParam.R_RecoveryFeedback_Data_len : 0);
-                    SetHexText(textBox163, s.RecordParam.R_StopFeedback_Data, s.RecordParam.R_StopFeedback_Data_len <= 32 ? s.RecordParam.R_StopFeedback_Data_len : 0);
-                    SetHexText(textBox170, s.RecordParam.R_StartLiveFeedback_Data, s.RecordParam.R_StartLiveFeedback_Data_len <= 32 ? s.RecordParam.R_StartLiveFeedback_Data_len : 0);
-                    SetHexText(textBox169, s.RecordParam.R_StopLiveFeedback_Data, s.RecordParam.R_StopLiveFeedback_Data_len <= 32 ? s.RecordParam.R_StopLiveFeedback_Data_len : 0);
-                    SetHexText(textBox171, s.RecordParam.R_AutoMode_Data, s.RecordParam.R_AutoMode_Data_len <= 32 ? s.RecordParam.R_AutoMode_Data_len : 0);
-                    SetHexText(textBox172, s.RecordParam.R_ManualMode_Data, s.RecordParam.R_ManualMode_Data_len <= 32 ? s.RecordParam.R_ManualMode_Data_len : 0);
-                    SetHexText(textBox173, s.RecordParam.R_TeacherPicture_Data, s.RecordParam.R_TeacherPicture_Data_len <= 32 ? s.RecordParam.R_TeacherPicture_Data_len : 0);
-                    SetHexText(textBox174, s.RecordParam.R_StudentPicture_Data, s.RecordParam.R_StudentPicture_Data_len <= 32 ? s.RecordParam.R_StudentPicture_Data_len : 0);
-                    SetHexText(textBox175, s.RecordParam.R_ComputerPicture_Data, s.RecordParam.R_ComputerPicture_Data_len <= 32 ? s.RecordParam.R_ComputerPicture_Data_len : 0);
-                    SetHexText(textBox176, s.RecordParam.R_ExtendedControl1_Data, s.RecordParam.R_ExtendedControl1_Data_len <= 32 ? s.RecordParam.R_ExtendedControl1_Data_len : 0);
-                    SetHexText(textBox177, s.RecordParam.R_ExtendedControl2_Data, s.RecordParam.R_ExtendedControl2_Data_len <= 32 ? s.RecordParam.R_ExtendedControl2_Data_len : 0);
-                    SetHexText(textBox178, s.RecordParam.R_ExtendedControl3_Data, s.RecordParam.R_ExtendedControl3_Data_len <= 32 ? s.RecordParam.R_ExtendedControl3_Data_len : 0);
+                    LoadRecordParam(s.RecordParam);
                     richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ": " + "设备" + textBox1.Text + "(" + textBox14.Text + ")" + "读出录播参数成功!" + "\r\n";
                 }
                 if (FrameHead[0] == 0xaa && FrameHead[1] == 0xbb && FrameHead[2] == 0xcc && FrameHead[3] == 0xdd && FrameHead[4] == 0x84)
@@ -1315,6 +1267,86 @@ namespace ISITnetTool
             byte[] lenb = ConvertHex(array.Length);
             len = lenb[0];
             return data;
+        }
+
+        private static int LimitLen(byte len)
+        {
+            return len <= 32 ? len : 0;
+        }
+
+        private void SetParamData(TextBox box, ref byte[] dataField, ref byte lenField)
+        {
+            dataField = GetRecordParamData(box, out lenField);
+        }
+
+        private void FillRecordParam(ref RecordUartClassDataType param)
+        {
+            param.R_RecordUartSwitch = Convert.ToByte(checkBox27.Checked);
+            param.R_ClassLinkage = Convert.ToByte(checkBox29.Checked);
+            param.R_ClassLinkageSec = Convert.ToByte(textBox158.Text);
+            param.R_ClassfinishLinkage = Convert.ToByte(checkBox28.Checked);
+            param.R_ParityCheck = parityMap.TryGetValue(comboBox30.Text, out var parity) ? parity : (byte)0;
+            param.R_BaudRate = baudRateMap.TryGetValue(comboBox29.Text, out var baud) ? baud : (byte)3;
+
+            SetParamData(textBox156, ref param.R_PowON_Data, ref param.R_PowON_Data_len);
+            SetParamData(textBox157, ref param.R_PowOFF_Data, ref param.R_PowOFF_Data_len);
+            SetParamData(textBox159, ref param.R_Start_Data, ref param.R_Start_Data_len);
+            SetParamData(textBox160, ref param.R_Suspend_Data, ref param.R_Suspend_Data_len);
+            SetParamData(textBox161, ref param.R_Recovery_Data, ref param.R_Recovery_Data_len);
+            SetParamData(textBox162, ref param.R_Stop_Data, ref param.R_Stop_Data_len);
+            SetParamData(textBox167, ref param.R_StartLive_Data, ref param.R_StartLive_Data_len);
+            SetParamData(textBox168, ref param.R_StopLive_Data, ref param.R_StopLive_Data_len);
+            SetParamData(textBox165, ref param.R_StartFeedback_Data, ref param.R_StartFeedback_Data_len);
+            SetParamData(textBox166, ref param.R_SuspendFeedback_Data, ref param.R_SuspendFeedback_Data_len);
+            SetParamData(textBox164, ref param.R_RecoveryFeedback_Data, ref param.R_RecoveryFeedback_Data_len);
+            SetParamData(textBox163, ref param.R_StopFeedback_Data, ref param.R_StopFeedback_Data_len);
+            SetParamData(textBox170, ref param.R_StartLiveFeedback_Data, ref param.R_StartLiveFeedback_Data_len);
+            SetParamData(textBox169, ref param.R_StopLiveFeedback_Data, ref param.R_StopLiveFeedback_Data_len);
+            SetParamData(textBox171, ref param.R_AutoMode_Data, ref param.R_AutoMode_Data_len);
+            SetParamData(textBox172, ref param.R_ManualMode_Data, ref param.R_ManualMode_Data_len);
+            SetParamData(textBox173, ref param.R_TeacherPicture_Data, ref param.R_TeacherPicture_Data_len);
+            SetParamData(textBox174, ref param.R_StudentPicture_Data, ref param.R_StudentPicture_Data_len);
+            SetParamData(textBox175, ref param.R_ComputerPicture_Data, ref param.R_ComputerPicture_Data_len);
+            SetParamData(textBox176, ref param.R_ExtendedControl1_Data, ref param.R_ExtendedControl1_Data_len);
+            SetParamData(textBox177, ref param.R_ExtendedControl2_Data, ref param.R_ExtendedControl2_Data_len);
+            SetParamData(textBox178, ref param.R_ExtendedControl3_Data, ref param.R_ExtendedControl3_Data_len);
+        }
+
+        private static void SetHexTextLimited(TextBox box, byte[] data, byte len)
+        {
+            SetHexText(box, data, LimitLen(len));
+        }
+
+        private void LoadRecordParam(RecordUartClassDataType param)
+        {
+            checkBox27.Checked = param.R_RecordUartSwitch == 1;
+            checkBox29.Checked = param.R_ClassLinkage == 1;
+            textBox158.Text = param.R_ClassLinkageSec.ToString();
+            checkBox28.Checked = param.R_ClassfinishLinkage == 1;
+            SetParityText(comboBox30, param.R_ParityCheck);
+            SetBaudRateText(comboBox29, param.R_BaudRate);
+            SetHexTextLimited(textBox156, param.R_PowON_Data, param.R_PowON_Data_len);
+            SetHexTextLimited(textBox157, param.R_PowOFF_Data, param.R_PowOFF_Data_len);
+            SetHexTextLimited(textBox159, param.R_Start_Data, param.R_Start_Data_len);
+            SetHexTextLimited(textBox160, param.R_Suspend_Data, param.R_Suspend_Data_len);
+            SetHexTextLimited(textBox161, param.R_Recovery_Data, param.R_Recovery_Data_len);
+            SetHexTextLimited(textBox162, param.R_Stop_Data, param.R_Stop_Data_len);
+            SetHexTextLimited(textBox167, param.R_StartLive_Data, param.R_StartLive_Data_len);
+            SetHexTextLimited(textBox168, param.R_StopLive_Data, param.R_StopLive_Data_len);
+            SetHexTextLimited(textBox165, param.R_StartFeedback_Data, param.R_StartFeedback_Data_len);
+            SetHexTextLimited(textBox166, param.R_SuspendFeedback_Data, param.R_SuspendFeedback_Data_len);
+            SetHexTextLimited(textBox164, param.R_RecoveryFeedback_Data, param.R_RecoveryFeedback_Data_len);
+            SetHexTextLimited(textBox163, param.R_StopFeedback_Data, param.R_StopFeedback_Data_len);
+            SetHexTextLimited(textBox170, param.R_StartLiveFeedback_Data, param.R_StartLiveFeedback_Data_len);
+            SetHexTextLimited(textBox169, param.R_StopLiveFeedback_Data, param.R_StopLiveFeedback_Data_len);
+            SetHexTextLimited(textBox171, param.R_AutoMode_Data, param.R_AutoMode_Data_len);
+            SetHexTextLimited(textBox172, param.R_ManualMode_Data, param.R_ManualMode_Data_len);
+            SetHexTextLimited(textBox173, param.R_TeacherPicture_Data, param.R_TeacherPicture_Data_len);
+            SetHexTextLimited(textBox174, param.R_StudentPicture_Data, param.R_StudentPicture_Data_len);
+            SetHexTextLimited(textBox175, param.R_ComputerPicture_Data, param.R_ComputerPicture_Data_len);
+            SetHexTextLimited(textBox176, param.R_ExtendedControl1_Data, param.R_ExtendedControl1_Data_len);
+            SetHexTextLimited(textBox177, param.R_ExtendedControl2_Data, param.R_ExtendedControl2_Data_len);
+            SetHexTextLimited(textBox178, param.R_ExtendedControl3_Data, param.R_ExtendedControl3_Data_len);
         }
         private void button37_Click(object sender, EventArgs e)
         {
@@ -2292,78 +2324,7 @@ namespace ISITnetTool
                     DataLen = new byte[] { lenbyte[0], lenbyte[1] },
                     Checksum = 0x00
                 };
-                ParaPack.RecordParam.R_RecordUartSwitch = Convert.ToByte(checkBox27.Checked);
-                ParaPack.RecordParam.R_ClassLinkage = Convert.ToByte(checkBox29.Checked);
-                ParaPack.RecordParam.R_ClassLinkageSec = Convert.ToByte(textBox158.Text);
-                ParaPack.RecordParam.R_ClassfinishLinkage = Convert.ToByte(checkBox28.Checked);
-                ParaPack.RecordParam.R_ParityCheck = parityMap.TryGetValue(comboBox30.Text, out var parity) ? parity : (byte)0;
-                ParaPack.RecordParam.R_BaudRate = baudRateMap.TryGetValue(comboBox29.Text, out var baud) ? baud : (byte)3;
-                byte len1;
-                ParaPack.RecordParam.R_PowON_Data = GetRecordParamData(textBox156, out len1);
-                ParaPack.RecordParam.R_PowON_Data_len = len1;
-                byte len2;
-                ParaPack.RecordParam.R_PowOFF_Data = GetRecordParamData(textBox157, out len2);
-                ParaPack.RecordParam.R_PowOFF_Data_len = len2;
-                byte len3;
-                ParaPack.RecordParam.R_Start_Data = GetRecordParamData(textBox159, out len3);
-                ParaPack.RecordParam.R_Start_Data_len = len3;
-                byte len4;
-                ParaPack.RecordParam.R_Suspend_Data = GetRecordParamData(textBox160, out len4);
-                ParaPack.RecordParam.R_Suspend_Data_len = len4;
-                byte len5;
-                ParaPack.RecordParam.R_Recovery_Data = GetRecordParamData(textBox161, out len5);
-                ParaPack.RecordParam.R_Recovery_Data_len = len5;
-                byte len6;
-                ParaPack.RecordParam.R_Stop_Data = GetRecordParamData(textBox162, out len6);
-                ParaPack.RecordParam.R_Stop_Data_len = len6;
-                byte len7;
-                ParaPack.RecordParam.R_StartLive_Data = GetRecordParamData(textBox167, out len7);
-                ParaPack.RecordParam.R_StartLive_Data_len = len7;
-                byte len8;
-                ParaPack.RecordParam.R_StopLive_Data = GetRecordParamData(textBox168, out len8);
-                ParaPack.RecordParam.R_StopLive_Data_len = len8;
-                byte len9;
-                ParaPack.RecordParam.R_StartFeedback_Data = GetRecordParamData(textBox165, out len9);
-                ParaPack.RecordParam.R_StartFeedback_Data_len = len9;
-                byte len10;
-                ParaPack.RecordParam.R_SuspendFeedback_Data = GetRecordParamData(textBox166, out len10);
-                ParaPack.RecordParam.R_SuspendFeedback_Data_len = len10;
-                byte len11;
-                ParaPack.RecordParam.R_RecoveryFeedback_Data = GetRecordParamData(textBox164, out len11);
-                ParaPack.RecordParam.R_RecoveryFeedback_Data_len = len11;
-                byte len12;
-                ParaPack.RecordParam.R_StopFeedback_Data = GetRecordParamData(textBox163, out len12);
-                ParaPack.RecordParam.R_StopFeedback_Data_len = len12;
-                byte len13;
-                ParaPack.RecordParam.R_StartLiveFeedback_Data = GetRecordParamData(textBox170, out len13);
-                ParaPack.RecordParam.R_StartLiveFeedback_Data_len = len13;
-                byte len14;
-                ParaPack.RecordParam.R_StopLiveFeedback_Data = GetRecordParamData(textBox169, out len14);
-                ParaPack.RecordParam.R_StopLiveFeedback_Data_len = len14;
-                byte len15;
-                ParaPack.RecordParam.R_AutoMode_Data = GetRecordParamData(textBox171, out len15);
-                ParaPack.RecordParam.R_AutoMode_Data_len = len15;
-                byte len16;
-                ParaPack.RecordParam.R_ManualMode_Data = GetRecordParamData(textBox172, out len16);
-                ParaPack.RecordParam.R_ManualMode_Data_len = len16;
-                byte len17;
-                ParaPack.RecordParam.R_TeacherPicture_Data = GetRecordParamData(textBox173, out len17);
-                ParaPack.RecordParam.R_TeacherPicture_Data_len = len17;
-                byte len18;
-                ParaPack.RecordParam.R_StudentPicture_Data = GetRecordParamData(textBox174, out len18);
-                ParaPack.RecordParam.R_StudentPicture_Data_len = len18;
-                byte len19;
-                ParaPack.RecordParam.R_ComputerPicture_Data = GetRecordParamData(textBox175, out len19);
-                ParaPack.RecordParam.R_ComputerPicture_Data_len = len19;
-                byte len20;
-                ParaPack.RecordParam.R_ExtendedControl1_Data = GetRecordParamData(textBox176, out len20);
-                ParaPack.RecordParam.R_ExtendedControl1_Data_len = len20;
-                byte len21;
-                ParaPack.RecordParam.R_ExtendedControl2_Data = GetRecordParamData(textBox177, out len21);
-                ParaPack.RecordParam.R_ExtendedControl2_Data_len = len21;
-                byte len22;
-                ParaPack.RecordParam.R_ExtendedControl3_Data = GetRecordParamData(textBox178, out len22);
-                ParaPack.RecordParam.R_ExtendedControl3_Data_len = len22;
+                FillRecordParam(ref ParaPack.RecordParam);
                 var bytes = StructHelper.StuctToByte(ParaPack);
                 ParaPack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
                 bytes = StructHelper.StuctToByte(ParaPack);
@@ -2413,94 +2374,7 @@ namespace ISITnetTool
                 try
                 {
                     RecordUartClassDataType ts = new RecordUartClassDataType();
-                    if (checkBox27.Checked) { ts.R_RecordUartSwitch = 1; }
-                    else { ts.R_RecordUartSwitch = 0; }
-                    if (checkBox29.Checked) { ts.R_ClassLinkage = 1; }
-                    else { ts.R_ClassLinkage = 0; }
-                    ts.R_ClassLinkageSec = Convert.ToByte(textBox158.Text);
-                    if (checkBox28.Checked) { ts.R_ClassfinishLinkage = 1; }
-                    else { ts.R_ClassfinishLinkage = 0; }
-                    if (comboBox30.Text == "奇校验") { ts.R_ParityCheck = 1; }
-                    else if (comboBox30.Text == "偶校验") { ts.R_ParityCheck = 2; }
-                    else if (comboBox30.Text == "无校验") { ts.R_ParityCheck = 0; }
-                    else { ts.R_ParityCheck = 0; }
-                    if (comboBox29.Text == "1200") { ts.R_BaudRate = 0; }
-                    else if (comboBox29.Text == "2400") { ts.R_BaudRate = 1; }
-                    else if (comboBox29.Text == "4800") { ts.R_BaudRate = 2; }
-                    else if (comboBox29.Text == "9600") { ts.R_BaudRate = 3; }
-                    else if (comboBox29.Text == "14400") { ts.R_BaudRate = 4; }
-                    else if (comboBox29.Text == "19200") { ts.R_BaudRate = 5; }
-                    else if (comboBox29.Text == "38400") { ts.R_BaudRate = 6; }
-                    else if (comboBox29.Text == "56000") { ts.R_BaudRate = 7; }
-                    else if (comboBox29.Text == "57600") { ts.R_BaudRate = 8; }
-                    else if (comboBox29.Text == "115200") { ts.R_BaudRate = 9; }
-                    else { ts.R_BaudRate = 3; }
-                    byte len1;
-                    ts.R_PowON_Data = GetRecordParamData(textBox156, out len1);
-                    ts.R_PowON_Data_len = len1;
-                    byte len2;
-                    ts.R_PowOFF_Data = GetRecordParamData(textBox157, out len2);
-                    ts.R_PowOFF_Data_len = len2;
-                    byte len3;
-                    ts.R_Start_Data = GetRecordParamData(textBox159, out len3);
-                    ts.R_Start_Data_len = len3;
-                    byte len4;
-                    ts.R_Suspend_Data = GetRecordParamData(textBox160, out len4);
-                    ts.R_Suspend_Data_len = len4;
-                    byte len5;
-                    ts.R_Recovery_Data = GetRecordParamData(textBox161, out len5);
-                    ts.R_Recovery_Data_len = len5;
-                    byte len6;
-                    ts.R_Stop_Data = GetRecordParamData(textBox162, out len6);
-                    ts.R_Stop_Data_len = len6;
-                    byte len7;
-                    ts.R_StartLive_Data = GetRecordParamData(textBox167, out len7);
-                    ts.R_StartLive_Data_len = len7;
-                    byte len8;
-                    ts.R_StopLive_Data = GetRecordParamData(textBox168, out len8);
-                    ts.R_StopLive_Data_len = len8;
-                    byte len9;
-                    ts.R_StartFeedback_Data = GetRecordParamData(textBox165, out len9);
-                    ts.R_StartFeedback_Data_len = len9;
-                    byte len10;
-                    ts.R_SuspendFeedback_Data = GetRecordParamData(textBox166, out len10);
-                    ts.R_SuspendFeedback_Data_len = len10;
-                    byte len11;
-                    ts.R_RecoveryFeedback_Data = GetRecordParamData(textBox164, out len11);
-                    ts.R_RecoveryFeedback_Data_len = len11;
-                    byte len12;
-                    ts.R_StopFeedback_Data = GetRecordParamData(textBox163, out len12);
-                    ts.R_StopFeedback_Data_len = len12;
-                    byte len13;
-                    ts.R_StartLiveFeedback_Data = GetRecordParamData(textBox170, out len13);
-                    ts.R_StartLiveFeedback_Data_len = len13;
-                    byte len14;
-                    ts.R_StopLiveFeedback_Data = GetRecordParamData(textBox169, out len14);
-                    ts.R_StopLiveFeedback_Data_len = len14;
-                    byte len15;
-                    ts.R_AutoMode_Data = GetRecordParamData(textBox171, out len15);
-                    ts.R_AutoMode_Data_len = len15;
-                    byte len16;
-                    ts.R_ManualMode_Data = GetRecordParamData(textBox172, out len16);
-                    ts.R_ManualMode_Data_len = len16;
-                    byte len17;
-                    ts.R_TeacherPicture_Data = GetRecordParamData(textBox173, out len17);
-                    ts.R_TeacherPicture_Data_len = len17;
-                    byte len18;
-                    ts.R_StudentPicture_Data = GetRecordParamData(textBox174, out len18);
-                    ts.R_StudentPicture_Data_len = len18;
-                    byte len19;
-                    ts.R_ComputerPicture_Data = GetRecordParamData(textBox175, out len19);
-                    ts.R_ComputerPicture_Data_len = len19;
-                    byte len20;
-                    ts.R_ExtendedControl1_Data = GetRecordParamData(textBox176, out len20);
-                    ts.R_ExtendedControl1_Data_len = len20;
-                    byte len21;
-                    ts.R_ExtendedControl2_Data = GetRecordParamData(textBox177, out len21);
-                    ts.R_ExtendedControl2_Data_len = len21;
-                    byte len22;
-                    ts.R_ExtendedControl3_Data = GetRecordParamData(textBox178, out len22);
-                    ts.R_ExtendedControl3_Data_len = len22;
+                    FillRecordParam(ref ts);
                     byte[] bytData = StructHelper.StuctToByte(ts);
                     fs.Write(bytData, 0, bytData.Length);
                     richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ": " + "保存录播参数文件" + "\r\n";
@@ -2526,258 +2400,13 @@ namespace ISITnetTool
                     MessageBox.Show("文件不存在");
                     return;
                 }
-                FileStream fs = new FileStream(strFile, FileMode.Open, FileAccess.ReadWrite);
+                FileStream fs = new FileStream(strFile, FileMode.Open, FileAccess.Read);
                 RecordUartClassDataType ts = new RecordUartClassDataType();
                 byte[] bytData = new byte[Marshal.SizeOf(ts)];
                 while (fs.Read(bytData, 0, bytData.Length) > 0)
                 {
                     ts = StructHelper.ByteToStuct<RecordUartClassDataType>(bytData);
-                    if (ts.R_RecordUartSwitch == 1)
-                    {
-                        checkBox27.Checked = true;
-                    }
-                    else
-                    {
-                        checkBox27.Checked = false;
-                    }
-                    if (ts.R_ClassLinkage == 1)
-                    {
-                        checkBox29.Checked = true;
-                    }
-                    else
-                    {
-                        checkBox29.Checked = false;
-                    }
-                    textBox158.Text = ts.R_ClassLinkageSec.ToString();
-                    if (ts.R_ClassfinishLinkage == 1)
-                    {
-                        checkBox28.Checked = true;
-                    }
-                    else
-                    {
-                        checkBox28.Checked = false;
-                    }
-                    switch (ts.R_ParityCheck)
-                    {
-                        case 0:
-                            comboBox30.Text = "无校验";
-                            break;
-                        case 1:
-                            comboBox30.Text = "奇校验";
-                            break;
-                        case 2:
-                            comboBox30.Text = "偶校验";
-                            break;
-                    }
-                    switch (ts.R_BaudRate)
-                    {
-                        case 0:
-                            comboBox29.Text = "1200";
-                            break;
-                        case 1:
-                            comboBox29.Text = "2400";
-                            break;
-                        case 2:
-                            comboBox29.Text = "4800";
-                            break;
-                        case 3:
-                            comboBox29.Text = "9600";
-                            break;
-                        case 4:
-                            comboBox29.Text = "14400";
-                            break;
-                        case 5:
-                            comboBox29.Text = "19200";
-                            break;
-                        case 6:
-                            comboBox29.Text = "38400";
-                            break;
-                        case 7:
-                            comboBox29.Text = "56000";
-                            break;
-                        case 8:
-                            comboBox29.Text = "57600";
-                            break;
-                        case 9:
-                            comboBox29.Text = "115200";
-                            break;
-                    }
-                    this.textBox156.Text = "";
-                    if (ts.R_PowON_Data_len <= 32)
-                    {
-                        for (int i = 0; i < ts.R_PowON_Data_len; i++)
-                        {
-                            textBox156.Text += ts.R_PowON_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox157.Text = "";
-                    if (ts.R_PowOFF_Data_len <= 32)
-                    {
-                        for (int i = 0; i < ts.R_PowOFF_Data_len; i++)
-                        {
-                            textBox157.Text += ts.R_PowOFF_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox159.Text = "";
-                    if (ts.R_Start_Data_len <= 32)
-                    {
-                        for (int i = 0; i < ts.R_Start_Data_len; i++)
-                        {
-                            textBox159.Text += ts.R_Start_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox160.Text = "";
-                    if (ts.R_Suspend_Data_len <= 32)
-                    {
-                        for (int i = 0; i < ts.R_Suspend_Data_len; i++)
-                        {
-                            textBox160.Text += ts.R_Suspend_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox161.Text = "";
-                    if (ts.R_Recovery_Data_len <= 32)
-                    {
-                        for (int i = 0; i < ts.R_Recovery_Data_len; i++)
-                        {
-                            textBox161.Text += ts.R_Recovery_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox162.Text = "";
-                    if (ts.R_Stop_Data_len <= 32)
-                    {
-                        for (int i = 0; i < ts.R_Stop_Data_len; i++)
-                        {
-                            textBox162.Text += ts.R_Stop_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox167.Text = "";
-                    if (ts.R_StartLive_Data_len <= 32)
-                    {
-                        for (int i = 0; i < ts.R_StartLive_Data_len; i++)
-                        {
-                            textBox167.Text += ts.R_StartLive_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox168.Text = "";
-                    if (ts.R_StopLive_Data_len <= 32)
-                    {
-                        for (int i = 0; i < ts.R_StopLive_Data_len; i++)
-                        {
-                            textBox168.Text += ts.R_StopLive_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox165.Text = "";
-                    if (ts.R_StartFeedback_Data_len <= 32)
-                    {
-                        for (int i = 0; i < ts.R_StartFeedback_Data_len; i++)
-                        {
-                            textBox165.Text += ts.R_StartFeedback_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox166.Text = "";
-                    if (ts.R_SuspendFeedback_Data_len <= 32)
-                    {
-                        for (int i = 0; i < ts.R_SuspendFeedback_Data_len; i++)
-                        {
-                            textBox166.Text += ts.R_SuspendFeedback_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox164.Text = "";
-                    if (ts.R_RecoveryFeedback_Data_len <= 32)
-                    {
-                        for (int i = 0; i < ts.R_RecoveryFeedback_Data_len; i++)
-                        {
-                            textBox164.Text += ts.R_RecoveryFeedback_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox163.Text = "";
-                    if (ts.R_StopFeedback_Data_len <= 32)
-                    {
-                        for (int i = 0; i < ts.R_StopFeedback_Data_len; i++)
-                        {
-                            textBox163.Text += ts.R_StopFeedback_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox170.Text = "";
-                    if (ts.R_StartLiveFeedback_Data_len <= 32)
-                    {
-                        for (int i = 0; i < ts.R_StartLiveFeedback_Data_len; i++)
-                        {
-                            textBox170.Text += ts.R_StartLiveFeedback_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox169.Text = "";
-                    if (ts.R_StopLiveFeedback_Data_len <= 32)
-                    {
-                        for (int i = 0; i < ts.R_StopLiveFeedback_Data_len; i++)
-                        {
-                            textBox169.Text += ts.R_StopLiveFeedback_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox171.Text = "";
-                    if (ts.R_AutoMode_Data_len <= 32)
-                    {
-                        for (int i = 0; i < ts.R_AutoMode_Data_len; i++)
-                        {
-                            textBox171.Text += ts.R_AutoMode_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox172.Text = "";
-                    if (ts.R_ManualMode_Data_len <= 32)
-                    {
-                        for (int i = 0; i < ts.R_ManualMode_Data_len; i++)
-                        {
-                            textBox172.Text += ts.R_ManualMode_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox173.Text = "";
-                    if (ts.R_TeacherPicture_Data_len <= 32)
-                    {
-                        for (int i = 0; i < ts.R_TeacherPicture_Data_len; i++)
-                        {
-                            textBox173.Text += ts.R_TeacherPicture_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox174.Text = "";
-                    if (ts.R_StudentPicture_Data_len <= 32)
-                    {
-                        for (int i = 0; i < ts.R_StudentPicture_Data_len; i++)
-                        {
-                            textBox174.Text += ts.R_StudentPicture_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox175.Text = "";
-                    if (ts.R_ComputerPicture_Data_len <= 32)
-                    {
-                        for (int i = 0; i < ts.R_ComputerPicture_Data_len; i++)
-                        {
-                            textBox175.Text += ts.R_ComputerPicture_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox176.Text = "";
-                    if (ts.R_ExtendedControl1_Data_len <= 32)
-                    {
-                        for (int i = 0; i < ts.R_ExtendedControl1_Data_len; i++)
-                        {
-                            textBox176.Text += ts.R_ExtendedControl1_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox177.Text = "";
-                    if (ts.R_ExtendedControl2_Data_len <= 32)
-                    {
-                        for (int i = 0; i < ts.R_ExtendedControl2_Data_len; i++)
-                        {
-                            textBox177.Text += ts.R_ExtendedControl2_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox178.Text = "";
-                    if (ts.R_ExtendedControl3_Data_len <= 32)
-                    {
-                        for (int i = 0; i < ts.R_ExtendedControl3_Data_len; i++)
-                        {
-                            textBox178.Text += ts.R_ExtendedControl3_Data[i].ToString("X2") + " ";
-                        }
-                    }
+                    LoadRecordParam(ts);
                 }
                 fs.Close();
                 richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ": " + "调入录播参数文件" + "\r\n";
