@@ -110,39 +110,21 @@ namespace ISITnetTool
         }
         public static DataTable DeleteSameRow(DataTable dt, string Field)
         {
-            ArrayList indexList = new ArrayList();
-            for (int i = 0; i < dt.Rows.Count - 1; i++)
+            HashSet<string> seen = new HashSet<string>();
+            List<DataRow> duplicates = new List<DataRow>();
+            foreach (DataRow row in dt.Rows)
             {
-                if (!IsContain(indexList, i))
+                string value = row[Field]?.ToString();
+                if (!seen.Add(value))
                 {
-                    for (int j = i + 1; j < dt.Rows.Count; j++)
-                    {
-                        if (dt.Rows[i][Field].ToString() == dt.Rows[j][Field].ToString())
-                        {
-                            indexList.Add(j);
-                        }
-                    }
+                    duplicates.Add(row);
                 }
             }
-            indexList.Sort();
-            for (int i = indexList.Count - 1; i >= 0; i--)
+            foreach (DataRow row in duplicates)
             {
-                int index = Convert.ToInt32(indexList[i]);
-                dt.Rows.RemoveAt(index);
+                dt.Rows.Remove(row);
             }
             return dt;
-        }
-        public static bool IsContain(ArrayList indexList, int index)
-        {
-            for (int i = 0; i < indexList.Count; i++)
-            {
-                int tempIndex = Convert.ToInt32(indexList[i]);
-                if (tempIndex == index)
-                {
-                    return true;
-                }
-            }
-            return false;
         }
         private static void SetParityText(ComboBox box, byte parity)
         {
