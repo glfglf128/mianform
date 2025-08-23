@@ -334,71 +334,12 @@ namespace ISITnetTool
                         checkBox16.Checked = false;
                     }
                     textBox99.Text = s.appParam.Ctrl_str.Proj_2_str.ClassLinkageSec.ToString();
-                    switch (s.appParam.Ctrl_str.Proj_2_str.ParityCheck)
-                    {
-                        case 0:
-                            comboBox19.Text = "无校验";
-                            break;
-                        case 1:
-                            comboBox19.Text = "奇校验";
-                            break;
-                        case 2:
-                            comboBox19.Text = "偶校验";
-                            break;
-                    }
-                    switch (s.appParam.Ctrl_str.Proj_2_str.BaudRate)
-                    {
-                        case 0:
-                            comboBox18.Text = "1200";
-                            break;
-                        case 1:
-                            comboBox18.Text = "2400";
-                            break;
-                        case 2:
-                            comboBox18.Text = "4800";
-                            break;
-                        case 3:
-                            comboBox18.Text = "9600";
-                            break;
-                        case 4:
-                            comboBox18.Text = "14400";
-                            break;
-                        case 5:
-                            comboBox18.Text = "19200";
-                            break;
-                        case 6:
-                            comboBox18.Text = "38400";
-                            break;
-                        case 7:
-                            comboBox18.Text = "56000";
-                            break;
-                        case 8:
-                            comboBox18.Text = "57600";
-                            break;
-                        case 9:
-                            comboBox18.Text = "115200";
-                            break;
-                    }
-                    this.textBox97.Text = "";
-                    for (int i = 0; i < s.appParam.Ctrl_str.Proj_2_str.SerialData_1_len; i++)
-                    {
-                        textBox97.Text += s.appParam.Ctrl_str.Proj_2_str.SerialData_1[i].ToString("X2") + " ";
-                    }
-                    this.textBox98.Text = "";
-                    for (int i = 0; i < s.appParam.Ctrl_str.Proj_2_str.SerialData_2_len; i++)
-                    {
-                        textBox98.Text += s.appParam.Ctrl_str.Proj_2_str.SerialData_2[i].ToString("X2") + " ";
-                    }
-                    this.textBox69.Text = "";
-                    for (int i = 0; i < s.appParam.Ctrl_str.Proj_2_str.SerialData_3_len; i++)
-                    {
-                        textBox69.Text += s.appParam.Ctrl_str.Proj_2_str.SerialData_3[i].ToString("X2") + " ";
-                    }
-                    this.textBox96.Text = "";
-                    for (int i = 0; i < s.appParam.Ctrl_str.Proj_2_str.SerialData_4_len; i++)
-                    {
-                        textBox96.Text += s.appParam.Ctrl_str.Proj_2_str.SerialData_4[i].ToString("X2") + " ";
-                    }
+                    SetParityText(comboBox19, s.appParam.Ctrl_str.Proj_2_str.ParityCheck);
+                    SetBaudRateText(comboBox18, s.appParam.Ctrl_str.Proj_2_str.BaudRate);
+                    SetHexText(textBox97, s.appParam.Ctrl_str.Proj_2_str.SerialData_1, s.appParam.Ctrl_str.Proj_2_str.SerialData_1_len);
+                    SetHexText(textBox98, s.appParam.Ctrl_str.Proj_2_str.SerialData_2, s.appParam.Ctrl_str.Proj_2_str.SerialData_2_len);
+                    SetHexText(textBox69, s.appParam.Ctrl_str.Proj_2_str.SerialData_3, s.appParam.Ctrl_str.Proj_2_str.SerialData_3_len);
+                    SetHexText(textBox96, s.appParam.Ctrl_str.Proj_2_str.SerialData_4, s.appParam.Ctrl_str.Proj_2_str.SerialData_4_len);
                     if (s.appParam.Ctrl_str.Expand_1_str.ClassLinkage == 1)
                     {
                         checkBox20.Checked = true;
@@ -416,61 +357,10 @@ namespace ISITnetTool
                     {
                         checkBox19.Checked = false;
                     }
-                    switch (s.appParam.Ctrl_str.Expand_1_str.ParityCheck)
-                    {
-                        case 0:
-                            comboBox23.Text = "无校验";
-                            break;
-                        case 1:
-                            comboBox23.Text = "奇校验";
-                            break;
-                        case 2:
-                            comboBox23.Text = "偶校验";
-                            break;
-                    }
-                    switch (s.appParam.Ctrl_str.Expand_1_str.BaudRate)
-                    {
-                        case 0:
-                            comboBox22.Text = "1200";
-                            break;
-                        case 1:
-                            comboBox22.Text = "2400";
-                            break;
-                        case 2:
-                            comboBox22.Text = "4800";
-                            break;
-                        case 3:
-                            comboBox22.Text = "9600";
-                            break;
-                        case 4:
-                            comboBox22.Text = "14400";
-                            break;
-                        case 5:
-                            comboBox22.Text = "19200";
-                            break;
-                        case 6:
-                            comboBox22.Text = "38400";
-                            break;
-                        case 7:
-                            comboBox22.Text = "56000";
-                            break;
-                        case 8:
-                            comboBox22.Text = "57600";
-                            break;
-                        case 9:
-                            comboBox22.Text = "115200";
-                            break;
-                    }
-                    this.textBox103.Text = "";
-                    for (int i = 0; i < s.appParam.Ctrl_str.Expand_1_str.SerialData_1_len; i++)
-                    {
-                        textBox103.Text += s.appParam.Ctrl_str.Expand_1_str.SerialData_1[i].ToString("X2") + " ";
-                    }
-                    this.textBox104.Text = "";
-                    for (int i = 0; i < s.appParam.Ctrl_str.Expand_1_str.SerialData_2_len; i++)
-                    {
-                        textBox104.Text += s.appParam.Ctrl_str.Expand_1_str.SerialData_2[i].ToString("X2") + " ";
-                    }
+                    SetParityText(comboBox23, s.appParam.Ctrl_str.Expand_1_str.ParityCheck);
+                    SetBaudRateText(comboBox22, s.appParam.Ctrl_str.Expand_1_str.BaudRate);
+                    SetHexText(textBox103, s.appParam.Ctrl_str.Expand_1_str.SerialData_1, s.appParam.Ctrl_str.Expand_1_str.SerialData_1_len);
+                    SetHexText(textBox104, s.appParam.Ctrl_str.Expand_1_str.SerialData_2, s.appParam.Ctrl_str.Expand_1_str.SerialData_2_len);
                     if (s.appParam.Ctrl_str.Expand_2_str.ClassLinkage == 1)
                     {
                         checkBox18.Checked = true;
@@ -488,61 +378,10 @@ namespace ISITnetTool
                     {
                         checkBox17.Checked = false;
                     }
-                    switch (s.appParam.Ctrl_str.Expand_2_str.ParityCheck)
-                    {
-                        case 0:
-                            comboBox21.Text = "无校验";
-                            break;
-                        case 1:
-                            comboBox21.Text = "奇校验";
-                            break;
-                        case 2:
-                            comboBox21.Text = "偶校验";
-                            break;
-                    }
-                    switch (s.appParam.Ctrl_str.Expand_2_str.BaudRate)
-                    {
-                        case 0:
-                            comboBox20.Text = "1200";
-                            break;
-                        case 1:
-                            comboBox20.Text = "2400";
-                            break;
-                        case 2:
-                            comboBox20.Text = "4800";
-                            break;
-                        case 3:
-                            comboBox20.Text = "9600";
-                            break;
-                        case 4:
-                            comboBox20.Text = "14400";
-                            break;
-                        case 5:
-                            comboBox20.Text = "19200";
-                            break;
-                        case 6:
-                            comboBox20.Text = "38400";
-                            break;
-                        case 7:
-                            comboBox20.Text = "56000";
-                            break;
-                        case 8:
-                            comboBox20.Text = "57600";
-                            break;
-                        case 9:
-                            comboBox20.Text = "115200";
-                            break;
-                    }
-                    this.textBox100.Text = "";
-                    for (int i = 0; i < s.appParam.Ctrl_str.Expand_2_str.SerialData_1_len; i++)
-                    {
-                        textBox100.Text += s.appParam.Ctrl_str.Expand_2_str.SerialData_1[i].ToString("X2") + " ";
-                    }
-                    this.textBox101.Text = "";
-                    for (int i = 0; i < s.appParam.Ctrl_str.Expand_2_str.SerialData_2_len; i++)
-                    {
-                        textBox101.Text += s.appParam.Ctrl_str.Expand_2_str.SerialData_2[i].ToString("X2") + " ";
-                    }
+                    SetParityText(comboBox21, s.appParam.Ctrl_str.Expand_2_str.ParityCheck);
+                    SetBaudRateText(comboBox20, s.appParam.Ctrl_str.Expand_2_str.BaudRate);
+                    SetHexText(textBox100, s.appParam.Ctrl_str.Expand_2_str.SerialData_1, s.appParam.Ctrl_str.Expand_2_str.SerialData_1_len);
+                    SetHexText(textBox101, s.appParam.Ctrl_str.Expand_2_str.SerialData_2, s.appParam.Ctrl_str.Expand_2_str.SerialData_2_len);
                     if (s.appParam.Ctrl_str.Expand_3_str.ClassLinkage == 1)
                     {
                         checkBox24.Checked = true;
@@ -560,61 +399,10 @@ namespace ISITnetTool
                     {
                         checkBox23.Checked = false;
                     }
-                    switch (s.appParam.Ctrl_str.Expand_3_str.ParityCheck)
-                    {
-                        case 0:
-                            comboBox27.Text = "无校验";
-                            break;
-                        case 1:
-                            comboBox27.Text = "奇校验";
-                            break;
-                        case 2:
-                            comboBox27.Text = "偶校验";
-                            break;
-                    }
-                    switch (s.appParam.Ctrl_str.Expand_3_str.BaudRate)
-                    {
-                        case 0:
-                            comboBox26.Text = "1200";
-                            break;
-                        case 1:
-                            comboBox26.Text = "2400";
-                            break;
-                        case 2:
-                            comboBox26.Text = "4800";
-                            break;
-                        case 3:
-                            comboBox26.Text = "9600";
-                            break;
-                        case 4:
-                            comboBox26.Text = "14400";
-                            break;
-                        case 5:
-                            comboBox26.Text = "19200";
-                            break;
-                        case 6:
-                            comboBox26.Text = "38400";
-                            break;
-                        case 7:
-                            comboBox26.Text = "56000";
-                            break;
-                        case 8:
-                            comboBox26.Text = "57600";
-                            break;
-                        case 9:
-                            comboBox26.Text = "115200";
-                            break;
-                    }
-                    this.textBox222.Text = "";
-                    for (int i = 0; i < s.appParam.Ctrl_str.Expand_3_str.SerialData_1_len; i++)
-                    {
-                        textBox222.Text += s.appParam.Ctrl_str.Expand_3_str.SerialData_1[i].ToString("X2") + " ";
-                    }
-                    this.textBox223.Text = "";
-                    for (int i = 0; i < s.appParam.Ctrl_str.Expand_3_str.SerialData_2_len; i++)
-                    {
-                        textBox223.Text += s.appParam.Ctrl_str.Expand_3_str.SerialData_2[i].ToString("X2") + " ";
-                    }
+                    SetParityText(comboBox27, s.appParam.Ctrl_str.Expand_3_str.ParityCheck);
+                    SetBaudRateText(comboBox26, s.appParam.Ctrl_str.Expand_3_str.BaudRate);
+                    SetHexText(textBox222, s.appParam.Ctrl_str.Expand_3_str.SerialData_1, s.appParam.Ctrl_str.Expand_3_str.SerialData_1_len);
+                    SetHexText(textBox223, s.appParam.Ctrl_str.Expand_3_str.SerialData_2, s.appParam.Ctrl_str.Expand_3_str.SerialData_2_len);
                     if (s.appParam.Ctrl_str.Expand_4_str.ClassLinkage == 1)
                     {
                         checkBox22.Checked = true;
@@ -632,61 +420,10 @@ namespace ISITnetTool
                     {
                         checkBox21.Checked = false;
                     }
-                    switch (s.appParam.Ctrl_str.Expand_4_str.ParityCheck)
-                    {
-                        case 0:
-                            comboBox25.Text = "无校验";
-                            break;
-                        case 1:
-                            comboBox25.Text = "奇校验";
-                            break;
-                        case 2:
-                            comboBox25.Text = "偶校验";
-                            break;
-                    }
-                    switch (s.appParam.Ctrl_str.Expand_4_str.BaudRate)
-                    {
-                        case 0:
-                            comboBox24.Text = "1200";
-                            break;
-                        case 1:
-                            comboBox24.Text = "2400";
-                            break;
-                        case 2:
-                            comboBox24.Text = "4800";
-                            break;
-                        case 3:
-                            comboBox24.Text = "9600";
-                            break;
-                        case 4:
-                            comboBox24.Text = "14400";
-                            break;
-                        case 5:
-                            comboBox24.Text = "19200";
-                            break;
-                        case 6:
-                            comboBox24.Text = "38400";
-                            break;
-                        case 7:
-                            comboBox24.Text = "56000";
-                            break;
-                        case 8:
-                            comboBox24.Text = "57600";
-                            break;
-                        case 9:
-                            comboBox24.Text = "115200";
-                            break;
-                    }
-                    this.textBox224.Text = "";
-                    for (int i = 0; i < s.appParam.Ctrl_str.Expand_4_str.SerialData_1_len; i++)
-                    {
-                        textBox224.Text += s.appParam.Ctrl_str.Expand_4_str.SerialData_1[i].ToString("X2") + " ";
-                    }
-                    this.textBox225.Text = "";
-                    for (int i = 0; i < s.appParam.Ctrl_str.Expand_4_str.SerialData_2_len; i++)
-                    {
-                        textBox225.Text += s.appParam.Ctrl_str.Expand_4_str.SerialData_2[i].ToString("X2") + " ";
-                    }
+                    SetParityText(comboBox25, s.appParam.Ctrl_str.Expand_4_str.ParityCheck);
+                    SetBaudRateText(comboBox24, s.appParam.Ctrl_str.Expand_4_str.BaudRate);
+                    SetHexText(textBox224, s.appParam.Ctrl_str.Expand_4_str.SerialData_1, s.appParam.Ctrl_str.Expand_4_str.SerialData_1_len);
+                    SetHexText(textBox225, s.appParam.Ctrl_str.Expand_4_str.SerialData_2, s.appParam.Ctrl_str.Expand_4_str.SerialData_2_len);
                     switch (s.appParam.Ctrl_str.IcCardMode)
                     {
                         case 0:
@@ -732,227 +469,30 @@ namespace ISITnetTool
                     {
                         checkBox28.Checked = false;
                     }
-                    switch (s.RecordParam.R_ParityCheck)
-                    {
-                        case 0:
-                            comboBox30.Text = "无校验";
-                            break;
-                        case 1:
-                            comboBox30.Text = "奇校验";
-                            break;
-                        case 2:
-                            comboBox30.Text = "偶校验";
-                            break;
-                    }
-                    switch (s.RecordParam.R_BaudRate)
-                    {
-                        case 0:
-                            comboBox29.Text = "1200";
-                            break;
-                        case 1:
-                            comboBox29.Text = "2400";
-                            break;
-                        case 2:
-                            comboBox29.Text = "4800";
-                            break;
-                        case 3:
-                            comboBox29.Text = "9600";
-                            break;
-                        case 4:
-                            comboBox29.Text = "14400";
-                            break;
-                        case 5:
-                            comboBox29.Text = "19200";
-                            break;
-                        case 6:
-                            comboBox29.Text = "38400";
-                            break;
-                        case 7:
-                            comboBox29.Text = "56000";
-                            break;
-                        case 8:
-                            comboBox29.Text = "57600";
-                            break;
-                        case 9:
-                            comboBox29.Text = "115200";
-                            break;
-                    }
-                    this.textBox156.Text = "";
-                    if (s.RecordParam.R_PowON_Data_len <= 32)
-                    {
-                        for (int i = 0; i < s.RecordParam.R_PowON_Data_len; i++)
-                        {
-                            textBox156.Text += s.RecordParam.R_PowON_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox157.Text = "";
-                    if (s.RecordParam.R_PowOFF_Data_len <= 32)
-                    {
-                        for (int i = 0; i < s.RecordParam.R_PowOFF_Data_len; i++)
-                        {
-                            textBox157.Text += s.RecordParam.R_PowOFF_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox159.Text = "";
-                    if (s.RecordParam.R_Start_Data_len <= 32)
-                    {
-                        for (int i = 0; i < s.RecordParam.R_Start_Data_len; i++)
-                        {
-                            textBox159.Text += s.RecordParam.R_Start_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox160.Text = "";
-                    if (s.RecordParam.R_Suspend_Data_len <= 32)
-                    {
-                        for (int i = 0; i < s.RecordParam.R_Suspend_Data_len; i++)
-                        {
-                            textBox160.Text += s.RecordParam.R_Suspend_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox161.Text = "";
-                    if (s.RecordParam.R_Recovery_Data_len <= 32)
-                    {
-                        for (int i = 0; i < s.RecordParam.R_Recovery_Data_len; i++)
-                        {
-                            textBox161.Text += s.RecordParam.R_Recovery_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox162.Text = "";
-                    if (s.RecordParam.R_Stop_Data_len <= 32)
-                    {
-                        for (int i = 0; i < s.RecordParam.R_Stop_Data_len; i++)
-                        {
-                            textBox162.Text += s.RecordParam.R_Stop_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox167.Text = "";
-                    if (s.RecordParam.R_StartLive_Data_len <= 32)
-                    {
-                        for (int i = 0; i < s.RecordParam.R_StartLive_Data_len; i++)
-                        {
-                            textBox167.Text += s.RecordParam.R_StartLive_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox168.Text = "";
-                    if (s.RecordParam.R_StopLive_Data_len <= 32)
-                    {
-                        for (int i = 0; i < s.RecordParam.R_StopLive_Data_len; i++)
-                        {
-                            textBox168.Text += s.RecordParam.R_StopLive_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox165.Text = "";
-                    if (s.RecordParam.R_StartFeedback_Data_len <= 32)
-                    {
-                        for (int i = 0; i < s.RecordParam.R_StartFeedback_Data_len; i++)
-                        {
-                            textBox165.Text += s.RecordParam.R_StartFeedback_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox166.Text = "";
-                    if (s.RecordParam.R_SuspendFeedback_Data_len <= 32)
-                    {
-                        for (int i = 0; i < s.RecordParam.R_SuspendFeedback_Data_len; i++)
-                        {
-                            textBox166.Text += s.RecordParam.R_SuspendFeedback_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox164.Text = "";
-                    if (s.RecordParam.R_RecoveryFeedback_Data_len <= 32)
-                    {
-                        for (int i = 0; i < s.RecordParam.R_RecoveryFeedback_Data_len; i++)
-                        {
-                            textBox164.Text += s.RecordParam.R_RecoveryFeedback_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox163.Text = "";
-                    if (s.RecordParam.R_StopFeedback_Data_len <= 32)
-                    {
-                        for (int i = 0; i < s.RecordParam.R_StopFeedback_Data_len; i++)
-                        {
-                            textBox163.Text += s.RecordParam.R_StopFeedback_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox170.Text = "";
-                    if (s.RecordParam.R_StartLiveFeedback_Data_len <= 32)
-                    {
-                        for (int i = 0; i < s.RecordParam.R_StartLiveFeedback_Data_len; i++)
-                        {
-                            textBox170.Text += s.RecordParam.R_StartLiveFeedback_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox169.Text = "";
-                    if (s.RecordParam.R_StopLiveFeedback_Data_len <= 32)
-                    {
-                        for (int i = 0; i < s.RecordParam.R_StopLiveFeedback_Data_len; i++)
-                        {
-                            textBox169.Text += s.RecordParam.R_StopLiveFeedback_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox171.Text = "";
-                    if (s.RecordParam.R_AutoMode_Data_len <= 32)
-                    {
-                        for (int i = 0; i < s.RecordParam.R_AutoMode_Data_len; i++)
-                        {
-                            textBox171.Text += s.RecordParam.R_AutoMode_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox172.Text = "";
-                    if (s.RecordParam.R_ManualMode_Data_len <= 32)
-                    {
-                        for (int i = 0; i < s.RecordParam.R_ManualMode_Data_len; i++)
-                        {
-                            textBox172.Text += s.RecordParam.R_ManualMode_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox173.Text = "";
-                    if (s.RecordParam.R_TeacherPicture_Data_len <= 32)
-                    {
-                        for (int i = 0; i < s.RecordParam.R_TeacherPicture_Data_len; i++)
-                        {
-                            textBox173.Text += s.RecordParam.R_TeacherPicture_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox174.Text = "";
-                    if (s.RecordParam.R_StudentPicture_Data_len <= 32)
-                    {
-                        for (int i = 0; i < s.RecordParam.R_StudentPicture_Data_len; i++)
-                        {
-                            textBox174.Text += s.RecordParam.R_StudentPicture_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox175.Text = "";
-                    if (s.RecordParam.R_ComputerPicture_Data_len <= 32)
-                    {
-                        for (int i = 0; i < s.RecordParam.R_ComputerPicture_Data_len; i++)
-                        {
-                            textBox175.Text += s.RecordParam.R_ComputerPicture_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox176.Text = "";
-                    if (s.RecordParam.R_ExtendedControl1_Data_len <= 32)
-                    {
-                        for (int i = 0; i < s.RecordParam.R_ExtendedControl1_Data_len; i++)
-                        {
-                            textBox176.Text += s.RecordParam.R_ExtendedControl1_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox177.Text = "";
-                    if (s.RecordParam.R_ExtendedControl2_Data_len <= 32)
-                    {
-                        for (int i = 0; i < s.RecordParam.R_ExtendedControl2_Data_len; i++)
-                        {
-                            textBox177.Text += s.RecordParam.R_ExtendedControl2_Data[i].ToString("X2") + " ";
-                        }
-                    }
-                    this.textBox178.Text = "";
-                    if (s.RecordParam.R_ExtendedControl3_Data_len <= 32)
-                    {
-                        for (int i = 0; i < s.RecordParam.R_ExtendedControl3_Data_len; i++)
-                        {
-                            textBox178.Text += s.RecordParam.R_ExtendedControl3_Data[i].ToString("X2") + " ";
-                        }
-                    }
+                    SetParityText(comboBox30, s.RecordParam.R_ParityCheck);
+                    SetBaudRateText(comboBox29, s.RecordParam.R_BaudRate);
+                    SetHexText(textBox156, s.RecordParam.R_PowON_Data, s.RecordParam.R_PowON_Data_len <= 32 ? s.RecordParam.R_PowON_Data_len : 0);
+                    SetHexText(textBox157, s.RecordParam.R_PowOFF_Data, s.RecordParam.R_PowOFF_Data_len <= 32 ? s.RecordParam.R_PowOFF_Data_len : 0);
+                    SetHexText(textBox159, s.RecordParam.R_Start_Data, s.RecordParam.R_Start_Data_len <= 32 ? s.RecordParam.R_Start_Data_len : 0);
+                    SetHexText(textBox160, s.RecordParam.R_Suspend_Data, s.RecordParam.R_Suspend_Data_len <= 32 ? s.RecordParam.R_Suspend_Data_len : 0);
+                    SetHexText(textBox161, s.RecordParam.R_Recovery_Data, s.RecordParam.R_Recovery_Data_len <= 32 ? s.RecordParam.R_Recovery_Data_len : 0);
+                    SetHexText(textBox162, s.RecordParam.R_Stop_Data, s.RecordParam.R_Stop_Data_len <= 32 ? s.RecordParam.R_Stop_Data_len : 0);
+                    SetHexText(textBox167, s.RecordParam.R_StartLive_Data, s.RecordParam.R_StartLive_Data_len <= 32 ? s.RecordParam.R_StartLive_Data_len : 0);
+                    SetHexText(textBox168, s.RecordParam.R_StopLive_Data, s.RecordParam.R_StopLive_Data_len <= 32 ? s.RecordParam.R_StopLive_Data_len : 0);
+                    SetHexText(textBox165, s.RecordParam.R_StartFeedback_Data, s.RecordParam.R_StartFeedback_Data_len <= 32 ? s.RecordParam.R_StartFeedback_Data_len : 0);
+                    SetHexText(textBox166, s.RecordParam.R_SuspendFeedback_Data, s.RecordParam.R_SuspendFeedback_Data_len <= 32 ? s.RecordParam.R_SuspendFeedback_Data_len : 0);
+                    SetHexText(textBox164, s.RecordParam.R_RecoveryFeedback_Data, s.RecordParam.R_RecoveryFeedback_Data_len <= 32 ? s.RecordParam.R_RecoveryFeedback_Data_len : 0);
+                    SetHexText(textBox163, s.RecordParam.R_StopFeedback_Data, s.RecordParam.R_StopFeedback_Data_len <= 32 ? s.RecordParam.R_StopFeedback_Data_len : 0);
+                    SetHexText(textBox170, s.RecordParam.R_StartLiveFeedback_Data, s.RecordParam.R_StartLiveFeedback_Data_len <= 32 ? s.RecordParam.R_StartLiveFeedback_Data_len : 0);
+                    SetHexText(textBox169, s.RecordParam.R_StopLiveFeedback_Data, s.RecordParam.R_StopLiveFeedback_Data_len <= 32 ? s.RecordParam.R_StopLiveFeedback_Data_len : 0);
+                    SetHexText(textBox171, s.RecordParam.R_AutoMode_Data, s.RecordParam.R_AutoMode_Data_len <= 32 ? s.RecordParam.R_AutoMode_Data_len : 0);
+                    SetHexText(textBox172, s.RecordParam.R_ManualMode_Data, s.RecordParam.R_ManualMode_Data_len <= 32 ? s.RecordParam.R_ManualMode_Data_len : 0);
+                    SetHexText(textBox173, s.RecordParam.R_TeacherPicture_Data, s.RecordParam.R_TeacherPicture_Data_len <= 32 ? s.RecordParam.R_TeacherPicture_Data_len : 0);
+                    SetHexText(textBox174, s.RecordParam.R_StudentPicture_Data, s.RecordParam.R_StudentPicture_Data_len <= 32 ? s.RecordParam.R_StudentPicture_Data_len : 0);
+                    SetHexText(textBox175, s.RecordParam.R_ComputerPicture_Data, s.RecordParam.R_ComputerPicture_Data_len <= 32 ? s.RecordParam.R_ComputerPicture_Data_len : 0);
+                    SetHexText(textBox176, s.RecordParam.R_ExtendedControl1_Data, s.RecordParam.R_ExtendedControl1_Data_len <= 32 ? s.RecordParam.R_ExtendedControl1_Data_len : 0);
+                    SetHexText(textBox177, s.RecordParam.R_ExtendedControl2_Data, s.RecordParam.R_ExtendedControl2_Data_len <= 32 ? s.RecordParam.R_ExtendedControl2_Data_len : 0);
+                    SetHexText(textBox178, s.RecordParam.R_ExtendedControl3_Data, s.RecordParam.R_ExtendedControl3_Data_len <= 32 ? s.RecordParam.R_ExtendedControl3_Data_len : 0);
                     richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ": " + "设备" + textBox1.Text + "(" + textBox14.Text + ")" + "读出录播参数成功!" + "\r\n";
                 }
                 if (FrameHead[0] == 0xaa && FrameHead[1] == 0xbb && FrameHead[2] == 0xcc && FrameHead[3] == 0xdd && FrameHead[4] == 0x84)
