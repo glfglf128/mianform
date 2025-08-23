@@ -29,6 +29,7 @@ namespace ISITnetTool
         AppendStringCallback appendStringCallback;
         private int port = 8014;
         private UdpClient udpClient;
+        private const int SearchPort = 8015;
         private static readonly Dictionary<string, byte> parityMap = new Dictionary<string, byte>
         {
             { "奇校验", 1 },
@@ -41,7 +42,7 @@ namespace ISITnetTool
             { "14400", 4 }, { "19200", 5 }, { "38400", 6 }, { "56000", 7 },
             { "57600", 8 }, { "115200", 9 }
         };
-        private static readonly IPEndPoint BroadcastEndpoint = new IPEndPoint(IPAddress.Parse("255.255.255.255"), 8015);
+        private static readonly IPEndPoint BroadcastEndpoint = new IPEndPoint(IPAddress.Parse("255.255.255.255"), SearchPort);
 
         private static byte[] CreateHead()
         {
@@ -533,6 +534,20 @@ namespace ISITnetTool
                 sock.SendTo(message, iep);
             }
         }
+
+        private SearchPackageType CreateSearchPackage()
+        {
+            SearchPackageType pack;
+            pack.Head = CreateHead();
+            pack.Command = 0x00;
+            pack.MacID = Enumerable.Repeat((byte)0xff, 6).ToArray();
+            pack.CommandData = "ISITsearch".GetFixLengthChar(10);
+            pack.DataLen = new byte[] { 0, Convert.ToByte(pack.CommandData.Length) };
+            pack.Checksum = 0x00;
+            byte[] bytes = StructHelper.StuctToByte(pack);
+            pack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
+            return pack;
+        }
         private void button_Search(object sender, EventArgs e)
         {
             UdpClient myUdpClient = new UdpClient();
@@ -540,24 +555,9 @@ namespace ISITnetTool
             {
                     dev_cont = 0;
                     richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ": " + "设备搜索中,请稍等 ..." + "\r\n";
-                    IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
-                    SearchPackageType SearchPack;
-                    SearchPack.Head = new byte[4];
-                    SearchPack.Head[0] = 0xaa;
-                    SearchPack.Head[1] = 0xbb;
-                    SearchPack.Head[2] = 0xcc;
-                    SearchPack.Head[3] = 0xdd;
-                    SearchPack.Command = 0x00;
-                    SearchPack.MacID = new byte[6];
-                    for (int j = 0; j < 6; j++) { SearchPack.MacID[j] = 0xff; }
-                    SearchPack.DataLen = new byte[2];
-                    SearchPack.CommandData = "ISITsearch".GetFixLengthChar(10);
-                    SearchPack.DataLen[0] = 0;
-                    SearchPack.DataLen[1] = Convert.ToByte(SearchPack.CommandData.Length);
-                    SearchPack.Checksum = 0x00;
+                    IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), SearchPort);
+                    SearchPackageType SearchPack = CreateSearchPackage();
                     byte[] bytes = StructHelper.StuctToByte(SearchPack);
-                    SearchPack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
-                    bytes = StructHelper.StuctToByte(SearchPack);
                     myUdpClient.Send(bytes, bytes.Length, local);
             }
             catch (Exception err)
@@ -578,24 +578,9 @@ namespace ISITnetTool
                 try
                 {
                     richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ": " + "添加设备中 ..." + "\r\n";
-                    IPEndPoint local = new IPEndPoint(IPAddress.Parse(str), int.Parse("8015"));
-                    SearchPackageType SearchPack;
-                    SearchPack.Head = new byte[4];
-                    SearchPack.Head[0] = 0xaa;
-                    SearchPack.Head[1] = 0xbb;
-                    SearchPack.Head[2] = 0xcc;
-                    SearchPack.Head[3] = 0xdd;
-                    SearchPack.Command = 0x00;
-                    SearchPack.MacID = new byte[6];
-                    for (int i = 0; i < 6; i++) { SearchPack.MacID[i] = 0xff; }
-                    SearchPack.DataLen = new byte[2];
-                    SearchPack.CommandData = "ISITsearch".GetFixLengthChar(10);
-                    SearchPack.DataLen[0] = 0;
-                    SearchPack.DataLen[1] = Convert.ToByte(SearchPack.CommandData.Length);
-                    SearchPack.Checksum = 0x00;
+                    IPEndPoint local = new IPEndPoint(IPAddress.Parse(str), SearchPort);
+                    SearchPackageType SearchPack = CreateSearchPackage();
                     byte[] bytes = StructHelper.StuctToByte(SearchPack);
-                    SearchPack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
-                    bytes = StructHelper.StuctToByte(SearchPack);
                     myUdpClient.Send(bytes, bytes.Length, local);
                 }
                 catch (Exception err)
@@ -813,7 +798,7 @@ namespace ISITnetTool
             textBox14.Text = this.DEV_listView.FocusedItem.SubItems[7].Text;
             if (textBox16.Text != "")
             {
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
+                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), SearchPort);
                 SendReadParamPackType SendReadParaPack;
                 SendReadParaPack.Head = new byte[4];
                 SendReadParaPack.Head[0] = 0xaa;
@@ -872,7 +857,7 @@ namespace ISITnetTool
         {
             if (textBox16.Text != "")
             {
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
+                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), SearchPort);
                 SendReadParamPackType SendReadParaPack;
                 SendReadParaPack.Head = new byte[4];
                 SendReadParaPack.Head[0] = 0xaa;
@@ -905,7 +890,7 @@ namespace ISITnetTool
                 DialogResult result = MessageBox.Show("您确认写当前参数到"+ textBox1.Text + "(" + textBox14.Text + ")"+"设备么？", "写参数", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                 if (result == DialogResult.Yes)
                 {
-                    IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
+                    IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), SearchPort);
                     AppParamPackType RedParaPack;
                     RedParaPack.Head = new byte[4];
                     RedParaPack.Head[0] = 0xaa;
@@ -2280,7 +2265,7 @@ namespace ISITnetTool
             DialogResult result = MessageBox.Show("您确认复位设备" + textBox1.Text + "(" + textBox14.Text + ")" + "吗？复位后设备会重启！", "操作提示", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (result == DialogResult.Yes)
             {
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
+                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), SearchPort);
                 RestartPackType restatpack;
                 restatpack.Head = new byte[4];
                 restatpack.Head[0] = 0xaa;
@@ -2416,7 +2401,7 @@ namespace ISITnetTool
         {
             if (textBox16.Text != "")
             {
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), 8015);
+                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), SearchPort);
                 SendReadParamPackType pack;
                 pack.Head = new byte[] { 0xaa, 0xbb, 0xcc, 0xdd };
                 pack.Command = 0xB0;
@@ -2514,7 +2499,7 @@ namespace ISITnetTool
         {
             if (textBox16.Text != "")
             {
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
+                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), SearchPort);
                 SendReadParamPackType SendReadParaPack;
                 SendReadParaPack.Head = new byte[4];
                 SendReadParaPack.Head[0] = 0xaa;
@@ -2546,7 +2531,7 @@ namespace ISITnetTool
         {
             if ((textBox16.Text != "") && (textBox107.Text != ""))
             {
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
+                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), SearchPort);
                 SendReadParamPackType SendReadParaPack;
                 SendReadParaPack.Head = new byte[4];
                 SendReadParaPack.Head[0] = 0xaa;
@@ -2578,7 +2563,7 @@ namespace ISITnetTool
         {
             if ((textBox16.Text != "")&&(textBox106.Text != ""))
             {
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
+                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), SearchPort);
                 SendReadParamPackType SendReadParaPack;
                 SendReadParaPack.Head = new byte[4];
                 SendReadParaPack.Head[0] = 0xaa;
@@ -2610,7 +2595,7 @@ namespace ISITnetTool
         {
             if (textBox16.Text != "")
             {
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
+                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), SearchPort);
                 SendReadParamPackType SendReadParaPack;
                 SendReadParaPack.Head = new byte[4];
                 SendReadParaPack.Head[0] = 0xaa;
@@ -2642,7 +2627,7 @@ namespace ISITnetTool
         {
             if (textBox16.Text != "")
             {
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
+                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), SearchPort);
                 SendReadParamPackType SendReadParaPack;
                 textBox109.Text = "";
                 SendReadParaPack.Head = new byte[4];
@@ -2675,7 +2660,7 @@ namespace ISITnetTool
         {
             if ((textBox16.Text != "") && (textBox109.Text != ""))
             {
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
+                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), SearchPort);
                 WOLCInfoPackType SendReadParaPack;
                 SendReadParaPack.Head = new byte[4];
                 SendReadParaPack.Head[0] = 0xaa;
