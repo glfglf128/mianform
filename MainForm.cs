@@ -2728,9 +2728,10 @@ namespace ISITnetTool
             }
             return dataTable;
         }
-        private void ExportToCSV(DataTable data, string filePath)
+        private void ExportToCSV(DataTable data, string filePath, Encoding encoding = null)
         {
-            using (StreamWriter writer = new StreamWriter(filePath, false, Encoding.ASCII))
+            encoding ??= Encoding.UTF8;
+            using (StreamWriter writer = new StreamWriter(filePath, false, encoding))
             {
                 writer.WriteLine(string.Join(",", data.Columns.Cast<DataColumn>().Select(column => column.ColumnName)));
                 foreach (DataRow row in data.Rows)
