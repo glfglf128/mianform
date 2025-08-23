@@ -189,8 +189,8 @@ namespace ISITnetTool
                     dr["FirmwareVersion"] = s.DevInfo.AppVersion.GetString();
                     dr["MQTTserverIP"] = s.DevInfo.MQTT服务器IP.GetString();
                     dt.Rows.Add(dr);
-                    DataView dv = new DataView(dt);
                     dt = DeleteSameRow(dt, "MAC");
+                    DataView dv = new DataView(dt);
                     dt = dv.ToTable(true, new string[] {
                         "NetworkType", "DeviceName","HardwareType","NetworkStatus",
                         "IPaddr","NetMask","Gateway","MAC",
