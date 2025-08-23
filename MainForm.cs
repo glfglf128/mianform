@@ -15,6 +15,7 @@ using System.Data.OleDb;
 using CSV2DataTable;
 using System.Globalization;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 namespace ISITnetTool
@@ -28,6 +29,24 @@ namespace ISITnetTool
         AppendStringCallback appendStringCallback;
         private int port = 8014;
         private UdpClient udpClient;
+        private static readonly Dictionary<string, byte> parityMap = new Dictionary<string, byte>
+        {
+            { "奇校验", 1 },
+            { "偶校验", 2 },
+            { "无校验", 0 }
+        };
+        private static readonly Dictionary<string, byte> baudRateMap = new Dictionary<string, byte>
+        {
+            { "1200", 0 }, { "2400", 1 }, { "4800", 2 }, { "9600", 3 },
+            { "14400", 4 }, { "19200", 5 }, { "38400", 6 }, { "56000", 7 },
+            { "57600", 8 }, { "115200", 9 }
+        };
+        private static readonly IPEndPoint BroadcastEndpoint = new IPEndPoint(IPAddress.Parse("255.255.255.255"), 8015);
+
+        private static byte[] CreateHead()
+        {
+            return new byte[] { 0xaa, 0xbb, 0xcc, 0xdd };
+        }
         public MainForm()
         {
             InitializeComponent();
@@ -2280,45 +2299,23 @@ namespace ISITnetTool
         {
             if (textBox16.Text != "")
             {
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
-                RecordParamPackType ParaPack;
-                ParaPack.Head = new byte[4];
-                ParaPack.Head[0] = 0xaa;
-                ParaPack.Head[1] = 0xbb;
-                ParaPack.Head[2] = 0xcc;
-                ParaPack.Head[3] = 0xdd;
-                ParaPack.Command = 0x04;
-                ParaPack.MacID = new byte[6];
-                string macStrProc = textBox14.Text.Replace(":", "");
-                byte[] macArray = strToHexByte(macStrProc);
-                Array.Copy(macArray, ParaPack.MacID, macArray.Length);
-                int datalen = Marshal.SizeOf(typeof(AppParamDataType));
-                byte[] lenbyte = BitConverter.GetBytes(datalen);
-                ParaPack.DataLen = new byte[2];
-                ParaPack.DataLen[0] = lenbyte[0];
-                ParaPack.DataLen[1] = lenbyte[1];
-                if (checkBox27.Checked) { ParaPack.RecordParam.R_RecordUartSwitch = 1; }
-                else { ParaPack.RecordParam.R_RecordUartSwitch = 0; }
-                if (checkBox29.Checked) { ParaPack.RecordParam.R_ClassLinkage = 1; }
-                else { ParaPack.RecordParam.R_ClassLinkage = 0; }
+                var macStrProc = textBox14.Text.Replace(":", "");
+                var macArray = strToHexByte(macStrProc);
+                var lenbyte = BitConverter.GetBytes(Marshal.SizeOf(typeof(AppParamDataType)));
+                RecordParamPackType ParaPack = new RecordParamPackType
+                {
+                    Head = CreateHead(),
+                    Command = 0x04,
+                    MacID = macArray,
+                    DataLen = new byte[] { lenbyte[0], lenbyte[1] },
+                    Checksum = 0x00
+                };
+                ParaPack.RecordParam.R_RecordUartSwitch = Convert.ToByte(checkBox27.Checked);
+                ParaPack.RecordParam.R_ClassLinkage = Convert.ToByte(checkBox29.Checked);
                 ParaPack.RecordParam.R_ClassLinkageSec = Convert.ToByte(textBox158.Text);
-                if (checkBox28.Checked) { ParaPack.RecordParam.R_ClassfinishLinkage = 1; }
-                else { ParaPack.RecordParam.R_ClassfinishLinkage = 0; }
-                if (comboBox30.Text == "奇校验") { ParaPack.RecordParam.R_ParityCheck = 1; }
-                else if (comboBox30.Text == "偶校验") { ParaPack.RecordParam.R_ParityCheck = 2; }
-                else if (comboBox30.Text == "无校验") { ParaPack.RecordParam.R_ParityCheck = 0; }
-                else { ParaPack.RecordParam.R_ParityCheck = 0; }
-                if (comboBox29.Text == "1200") { ParaPack.RecordParam.R_BaudRate = 0; }
-                else if (comboBox29.Text == "2400") { ParaPack.RecordParam.R_BaudRate = 1; }
-                else if (comboBox29.Text == "4800") { ParaPack.RecordParam.R_BaudRate = 2; }
-                else if (comboBox29.Text == "9600") { ParaPack.RecordParam.R_BaudRate = 3; }
-                else if (comboBox29.Text == "14400") { ParaPack.RecordParam.R_BaudRate = 4; }
-                else if (comboBox29.Text == "19200") { ParaPack.RecordParam.R_BaudRate = 5; }
-                else if (comboBox29.Text == "38400") { ParaPack.RecordParam.R_BaudRate = 6; }
-                else if (comboBox29.Text == "56000") { ParaPack.RecordParam.R_BaudRate = 7; }
-                else if (comboBox29.Text == "57600") { ParaPack.RecordParam.R_BaudRate = 8; }
-                else if (comboBox29.Text == "115200") { ParaPack.RecordParam.R_BaudRate = 9; }
-                else { ParaPack.RecordParam.R_BaudRate = 3; }
+                ParaPack.RecordParam.R_ClassfinishLinkage = Convert.ToByte(checkBox28.Checked);
+                ParaPack.RecordParam.R_ParityCheck = parityMap.TryGetValue(comboBox30.Text, out var parity) ? parity : (byte)0;
+                ParaPack.RecordParam.R_BaudRate = baudRateMap.TryGetValue(comboBox29.Text, out var baud) ? baud : (byte)3;
                 byte len1;
                 ParaPack.RecordParam.R_PowON_Data = GetRecordParamData(textBox156, out len1);
                 ParaPack.RecordParam.R_PowON_Data_len = len1;
@@ -2385,12 +2382,11 @@ namespace ISITnetTool
                 byte len22;
                 ParaPack.RecordParam.R_ExtendedControl3_Data = GetRecordParamData(textBox178, out len22);
                 ParaPack.RecordParam.R_ExtendedControl3_Data_len = len22;
-                ParaPack.Checksum = 0x00;
-                byte[] bytes = StructHelper.StuctToByte(ParaPack);
+                var bytes = StructHelper.StuctToByte(ParaPack);
                 ParaPack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
                 bytes = StructHelper.StuctToByte(ParaPack);
-                myUdpClient.Send(bytes, bytes.Length, local);
-                richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ": " + "写录播参数..." + "\r\n";
+                myUdpClient.Send(bytes, bytes.Length, BroadcastEndpoint);
+                richTextBox1.AppendText($"{DateTime.Now:HH:mm:ss}: 写录播参数...\r\n");
             }
             else
             {
@@ -2401,28 +2397,22 @@ namespace ISITnetTool
         {
             if (textBox16.Text != "")
             {
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
-                SendReadParamPackType SendReadParaPack;
-                SendReadParaPack.Head = new byte[4];
-                SendReadParaPack.Head[0] = 0xaa;
-                SendReadParaPack.Head[1] = 0xbb;
-                SendReadParaPack.Head[2] = 0xcc;
-                SendReadParaPack.Head[3] = 0xdd;
-                SendReadParaPack.Command = 0x03;
-                SendReadParaPack.MacID = new byte[6];
-                string macStrProc = textBox14.Text.Replace(":", "");
-                byte[] macArray = strToHexByte(macStrProc);
-                Array.Copy(macArray, SendReadParaPack.MacID, macArray.Length);
-                SendReadParaPack.DataLen = new byte[2];
-                SendReadParaPack.CommandData = "ReadRecordPara".GetFixLengthChar(14);
-                SendReadParaPack.DataLen[0] = 0;
-                SendReadParaPack.DataLen[1] = Convert.ToByte(SendReadParaPack.CommandData.Length);
-                SendReadParaPack.Checksum = 0x00;
-                byte[] bytes = StructHelper.StuctToByte(SendReadParaPack);
+                var macArray = strToHexByte(textBox14.Text.Replace(":", ""));
+                var commandData = "ReadRecordPara".GetFixLengthChar(14);
+                SendReadParamPackType SendReadParaPack = new SendReadParamPackType
+                {
+                    Head = CreateHead(),
+                    Command = 0x03,
+                    MacID = macArray,
+                    DataLen = new byte[] { 0, Convert.ToByte(commandData.Length) },
+                    CommandData = commandData,
+                    Checksum = 0x00
+                };
+                var bytes = StructHelper.StuctToByte(SendReadParaPack);
                 SendReadParaPack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
                 bytes = StructHelper.StuctToByte(SendReadParaPack);
-                myUdpClient.Send(bytes, bytes.Length, local);
-                richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ": " + "读录播参数..." + "\r\n";
+                myUdpClient.Send(bytes, bytes.Length, BroadcastEndpoint);
+                richTextBox1.AppendText($"{DateTime.Now:HH:mm:ss}: 读录播参数...\r\n");
             }
             else
             {
@@ -3209,43 +3199,35 @@ namespace ISITnetTool
         {
             if (textBox16.Text != "")
             {
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
-                EnvCInfoPackType SendEnvPack;
-                SendEnvPack.Head = new byte[4];
-                SendEnvPack.Head[0] = 0xaa;
-                SendEnvPack.Head[1] = 0xbb;
-                SendEnvPack.Head[2] = 0xcc;
-                SendEnvPack.Head[3] = 0xdd;
-                SendEnvPack.Command = 0xA0;
-                SendEnvPack.MacID = new byte[6];
-                string macStrProc = textBox14.Text.Replace(":", "");
-                byte[] macArray = strToHexByte(macStrProc);
-                Array.Copy(macArray, SendEnvPack.MacID, macArray.Length);
-                SendEnvPack.DataLen = new byte[2];
-                SendEnvPack.DataLen[0] = 0;
-                SendEnvPack.DataLen[1] = 18;
-                SendEnvPack.L1_IDaddr = string.IsNullOrEmpty(L1_ID.Text) ? new byte[4] : strToHexByte(L1_ID.Text);
-                SendEnvPack.L1_Channel = string.IsNullOrEmpty(L1_passage.Text) ? (byte)0 : Convert.ToByte(L1_passage.Text);
-                SendEnvPack.L2_IDaddr = string.IsNullOrEmpty(L2_ID.Text) ? new byte[4] : strToHexByte(L2_ID.Text);
-                SendEnvPack.L2_Channel = string.IsNullOrEmpty(L2_passage.Text) ? (byte)0 : Convert.ToByte(L2_passage.Text);
-                SendEnvPack.L3_IDaddr = string.IsNullOrEmpty(L3_ID.Text) ? new byte[4] : strToHexByte(L3_ID.Text);
-                SendEnvPack.L3_Channel = string.IsNullOrEmpty(L3_passage.Text) ? (byte)0 : Convert.ToByte(L3_passage.Text);
-                SendEnvPack.L4_IDaddr = string.IsNullOrEmpty(L4_ID.Text) ? new byte[4] : strToHexByte(L4_ID.Text);
-                SendEnvPack.L4_Channel = string.IsNullOrEmpty(L4_passage.Text) ? (byte)0 : Convert.ToByte(L4_passage.Text);
-                SendEnvPack.L5_IDaddr = string.IsNullOrEmpty(L5_ID.Text) ? new byte[4] : strToHexByte(L5_ID.Text);
-                SendEnvPack.L5_Channel = string.IsNullOrEmpty(L5_passage.Text) ? (byte)0 : Convert.ToByte(L5_passage.Text);
-                SendEnvPack.L6_IDaddr = string.IsNullOrEmpty(L6_ID.Text) ? new byte[4] : strToHexByte(L6_ID.Text);
-                SendEnvPack.L6_Channel = string.IsNullOrEmpty(L6_passage.Text) ? (byte)0 : Convert.ToByte(L6_passage.Text);
-                SendEnvPack.AC1_IDaddr = string.IsNullOrEmpty(AC1_ID.Text) ? new byte[4] : strToHexByte(AC1_ID.Text);
-                SendEnvPack.AC1_Channel = string.IsNullOrEmpty(AC1_passage.Text) ? (byte)0 : Convert.ToByte(AC1_passage.Text);
-                SendEnvPack.AC2_IDaddr = string.IsNullOrEmpty(AC2_ID.Text) ? new byte[4] : strToHexByte(AC2_ID.Text);
-                SendEnvPack.AC2_Channel = string.IsNullOrEmpty(AC2_passage.Text) ? (byte)0 : Convert.ToByte(AC2_passage.Text);
-                SendEnvPack.Checksum = 0x00;
-                byte[] bytes = StructHelper.StuctToByte(SendEnvPack);
+                EnvCInfoPackType SendEnvPack = new EnvCInfoPackType
+                {
+                    Head = CreateHead(),
+                    Command = 0xA0,
+                    MacID = strToHexByte(textBox14.Text.Replace(":", "")),
+                    DataLen = new byte[] { 0, 18 },
+                    L1_IDaddr = string.IsNullOrEmpty(L1_ID.Text) ? new byte[4] : strToHexByte(L1_ID.Text),
+                    L1_Channel = string.IsNullOrEmpty(L1_passage.Text) ? (byte)0 : Convert.ToByte(L1_passage.Text),
+                    L2_IDaddr = string.IsNullOrEmpty(L2_ID.Text) ? new byte[4] : strToHexByte(L2_ID.Text),
+                    L2_Channel = string.IsNullOrEmpty(L2_passage.Text) ? (byte)0 : Convert.ToByte(L2_passage.Text),
+                    L3_IDaddr = string.IsNullOrEmpty(L3_ID.Text) ? new byte[4] : strToHexByte(L3_ID.Text),
+                    L3_Channel = string.IsNullOrEmpty(L3_passage.Text) ? (byte)0 : Convert.ToByte(L3_passage.Text),
+                    L4_IDaddr = string.IsNullOrEmpty(L4_ID.Text) ? new byte[4] : strToHexByte(L4_ID.Text),
+                    L4_Channel = string.IsNullOrEmpty(L4_passage.Text) ? (byte)0 : Convert.ToByte(L4_passage.Text),
+                    L5_IDaddr = string.IsNullOrEmpty(L5_ID.Text) ? new byte[4] : strToHexByte(L5_ID.Text),
+                    L5_Channel = string.IsNullOrEmpty(L5_passage.Text) ? (byte)0 : Convert.ToByte(L5_passage.Text),
+                    L6_IDaddr = string.IsNullOrEmpty(L6_ID.Text) ? new byte[4] : strToHexByte(L6_ID.Text),
+                    L6_Channel = string.IsNullOrEmpty(L6_passage.Text) ? (byte)0 : Convert.ToByte(L6_passage.Text),
+                    AC1_IDaddr = string.IsNullOrEmpty(AC1_ID.Text) ? new byte[4] : strToHexByte(AC1_ID.Text),
+                    AC1_Channel = string.IsNullOrEmpty(AC1_passage.Text) ? (byte)0 : Convert.ToByte(AC1_passage.Text),
+                    AC2_IDaddr = string.IsNullOrEmpty(AC2_ID.Text) ? new byte[4] : strToHexByte(AC2_ID.Text),
+                    AC2_Channel = string.IsNullOrEmpty(AC2_passage.Text) ? (byte)0 : Convert.ToByte(AC2_passage.Text),
+                    Checksum = 0x00
+                };
+                var bytes = StructHelper.StuctToByte(SendEnvPack);
                 SendEnvPack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
                 bytes = StructHelper.StuctToByte(SendEnvPack);
-                myUdpClient.Send(bytes, bytes.Length, local);
-                richTextBox1.AppendText(DateTime.Now.ToString("HH:mm:ss") + ": 发送环境模块映射命令...\r\n");
+                myUdpClient.Send(bytes, bytes.Length, BroadcastEndpoint);
+                richTextBox1.AppendText($"{DateTime.Now:HH:mm:ss}: 发送环境模块映射命令...\r\n");
             }
             else
             {
