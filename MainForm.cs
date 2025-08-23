@@ -4410,619 +4410,105 @@ namespace ISITnetTool
                 richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ":  "  + "调入录播参数文件" + "\r\n";
             }
         }
-        //测试开始录制
-        private void button98_Click(object sender, EventArgs e)
+
+        private void SendRecordCommand(string command, string log)
         {
             if (textBox16.Text != "")
             {
-                //配置访问的IP地址，端口     
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
-
-                SendReadParamPackType SendReadParaPack;
-                //包头赋值
-                SendReadParaPack.Head = new byte[4];
-                SendReadParaPack.Head[0] = 0xaa;
-                SendReadParaPack.Head[1] = 0xbb;
-                SendReadParaPack.Head[2] = 0xcc;
-                SendReadParaPack.Head[3] = 0xdd;
-                //指令值
-                SendReadParaPack.Command = 0xB0;
-                //MAC
-                SendReadParaPack.MacID = new byte[6];
-                string macStrProc = textBox14.Text.Replace(":", "");//去掉“：”
-                byte[] macArray = strToHexByte(macStrProc);//转换为数值
-                Array.Copy(macArray, SendReadParaPack.MacID, macArray.Length);
-
-                //数据长度
-                SendReadParaPack.DataLen = new byte[2];
-                SendReadParaPack.CommandData = "TestRecordStat".GetFixLengthChar(14);
-                SendReadParaPack.DataLen[0] = 0;
-                SendReadParaPack.DataLen[1] = Convert.ToByte(SendReadParaPack.CommandData.Length);
-                //计算校验和
-                SendReadParaPack.Checksum = 0x00;  //校验和先初始化
-                //将参数结构反序列化为数组，方便计算校验和        
-                byte[] bytes = StructHelper.StuctToByte(SendReadParaPack);
-                SendReadParaPack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
-                //再次反序列化为数组
-                bytes = StructHelper.StuctToByte(SendReadParaPack);
-                //广播发送数组
+                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), 8015);
+                SendReadParamPackType pack;
+                pack.Head = new byte[] { 0xaa, 0xbb, 0xcc, 0xdd };
+                pack.Command = 0xB0;
+                pack.MacID = new byte[6];
+                string macStrProc = textBox14.Text.Replace(":", "");
+                byte[] macArray = strToHexByte(macStrProc);
+                Array.Copy(macArray, pack.MacID, macArray.Length);
+                pack.DataLen = new byte[2];
+                pack.CommandData = command.GetFixLengthChar(14);
+                pack.DataLen[0] = 0;
+                pack.DataLen[1] = Convert.ToByte(pack.CommandData.Length);
+                pack.Checksum = 0x00;
+                byte[] bytes = StructHelper.StuctToByte(pack);
+                pack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
+                bytes = StructHelper.StuctToByte(pack);
                 myUdpClient.Send(bytes, bytes.Length, local);
-                richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ":  " + textBox1.Text + "测试开始录制..." + "\r\n";
+                richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ":  " + textBox1.Text + log + "\r\n";
             }
             else
             {
                 MessageBox.Show("请双击左侧窗口中设备信息", "操作提示");
             }
+        }
+
+        //测试开始录制
+        private void button98_Click(object sender, EventArgs e)
+        {
+            SendRecordCommand("TestRecordStat", "测试开始录制...");
         }
         //测试暂停录制
         private void button99_Click(object sender, EventArgs e)
         {
-            if (textBox16.Text != "")
-            {
-                //配置访问的IP地址，端口     
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
-
-                SendReadParamPackType SendReadParaPack;
-                //包头赋值
-                SendReadParaPack.Head = new byte[4];
-                SendReadParaPack.Head[0] = 0xaa;
-                SendReadParaPack.Head[1] = 0xbb;
-                SendReadParaPack.Head[2] = 0xcc;
-                SendReadParaPack.Head[3] = 0xdd;
-                //指令值
-                SendReadParaPack.Command = 0xB0;
-                //MAC
-                SendReadParaPack.MacID = new byte[6];
-                string macStrProc = textBox14.Text.Replace(":", "");//去掉“：”
-                byte[] macArray = strToHexByte(macStrProc);//转换为数值
-                Array.Copy(macArray, SendReadParaPack.MacID, macArray.Length);
-
-                //数据长度
-                SendReadParaPack.DataLen = new byte[2];
-                SendReadParaPack.CommandData = "TestRecordPaus".GetFixLengthChar(14);
-                SendReadParaPack.DataLen[0] = 0;
-                SendReadParaPack.DataLen[1] = Convert.ToByte(SendReadParaPack.CommandData.Length);
-                //计算校验和
-                SendReadParaPack.Checksum = 0x00;  //校验和先初始化
-                //将参数结构反序列化为数组，方便计算校验和        
-                byte[] bytes = StructHelper.StuctToByte(SendReadParaPack);
-                SendReadParaPack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
-                //再次反序列化为数组
-                bytes = StructHelper.StuctToByte(SendReadParaPack);
-                //广播发送数组
-                myUdpClient.Send(bytes, bytes.Length, local);
-                richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ":  " + textBox1.Text + "测试暂停录制..." + "\r\n";
-            }
-            else
-            {
-                MessageBox.Show("请双击左侧窗口中设备信息", "操作提示");
-            }
+            SendRecordCommand("TestRecordPaus", "测试暂停录制...");
         }
         //测试恢复录制
         private void button100_Click(object sender, EventArgs e)
         {
-            if (textBox16.Text != "")
-            {
-                //配置访问的IP地址，端口     
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
-
-                SendReadParamPackType SendReadParaPack;
-                //包头赋值
-                SendReadParaPack.Head = new byte[4];
-                SendReadParaPack.Head[0] = 0xaa;
-                SendReadParaPack.Head[1] = 0xbb;
-                SendReadParaPack.Head[2] = 0xcc;
-                SendReadParaPack.Head[3] = 0xdd;
-                //指令值
-                SendReadParaPack.Command = 0xB0;
-                //MAC
-                SendReadParaPack.MacID = new byte[6];
-                string macStrProc = textBox14.Text.Replace(":", "");//去掉“：”
-                byte[] macArray = strToHexByte(macStrProc);//转换为数值
-                Array.Copy(macArray, SendReadParaPack.MacID, macArray.Length);
-
-                //数据长度
-                SendReadParaPack.DataLen = new byte[2];
-                SendReadParaPack.CommandData = "TestRecordRega".GetFixLengthChar(14);
-                SendReadParaPack.DataLen[0] = 0;
-                SendReadParaPack.DataLen[1] = Convert.ToByte(SendReadParaPack.CommandData.Length);
-                //计算校验和
-                SendReadParaPack.Checksum = 0x00;  //校验和先初始化
-                //将参数结构反序列化为数组，方便计算校验和        
-                byte[] bytes = StructHelper.StuctToByte(SendReadParaPack);
-                SendReadParaPack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
-                //再次反序列化为数组
-                bytes = StructHelper.StuctToByte(SendReadParaPack);
-                //广播发送数组
-                myUdpClient.Send(bytes, bytes.Length, local);
-                richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ":  " + textBox1.Text + "测试恢复录制..." + "\r\n";
-            }
-            else
-            {
-                MessageBox.Show("请双击左侧窗口中设备信息", "操作提示");
-            }
+            SendRecordCommand("TestRecordRega", "测试恢复录制...");
         }
         //测试停止录制
         private void button101_Click(object sender, EventArgs e)
         {
-            if (textBox16.Text != "")
-            {
-                //配置访问的IP地址，端口     
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
-
-                SendReadParamPackType SendReadParaPack;
-                //包头赋值
-                SendReadParaPack.Head = new byte[4];
-                SendReadParaPack.Head[0] = 0xaa;
-                SendReadParaPack.Head[1] = 0xbb;
-                SendReadParaPack.Head[2] = 0xcc;
-                SendReadParaPack.Head[3] = 0xdd;
-                //指令值
-                SendReadParaPack.Command = 0xB0;
-                //MAC
-                SendReadParaPack.MacID = new byte[6];
-                string macStrProc = textBox14.Text.Replace(":", "");//去掉“：”
-                byte[] macArray = strToHexByte(macStrProc);//转换为数值
-                Array.Copy(macArray, SendReadParaPack.MacID, macArray.Length);
-
-                //数据长度
-                SendReadParaPack.DataLen = new byte[2];
-                SendReadParaPack.CommandData = "TestRecordStop".GetFixLengthChar(14);
-                SendReadParaPack.DataLen[0] = 0;
-                SendReadParaPack.DataLen[1] = Convert.ToByte(SendReadParaPack.CommandData.Length);
-                //计算校验和
-                SendReadParaPack.Checksum = 0x00;  //校验和先初始化
-                //将参数结构反序列化为数组，方便计算校验和        
-                byte[] bytes = StructHelper.StuctToByte(SendReadParaPack);
-                SendReadParaPack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
-                //再次反序列化为数组
-                bytes = StructHelper.StuctToByte(SendReadParaPack);
-                //广播发送数组
-                myUdpClient.Send(bytes, bytes.Length, local);
-                richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ":  " + textBox1.Text + "测试停止录制..." + "\r\n";
-            }
-            else
-            {
-                MessageBox.Show("请双击左侧窗口中设备信息", "操作提示");
-            }
+            SendRecordCommand("TestRecordStop", "测试停止录制...");
         }
         //测试开始直播
         private void button105_Click(object sender, EventArgs e)
         {
-            if (textBox16.Text != "")
-            {
-                //配置访问的IP地址，端口     
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
-
-                SendReadParamPackType SendReadParaPack;
-                //包头赋值
-                SendReadParaPack.Head = new byte[4];
-                SendReadParaPack.Head[0] = 0xaa;
-                SendReadParaPack.Head[1] = 0xbb;
-                SendReadParaPack.Head[2] = 0xcc;
-                SendReadParaPack.Head[3] = 0xdd;
-                //指令值
-                SendReadParaPack.Command = 0xB0;
-                //MAC
-                SendReadParaPack.MacID = new byte[6];
-                string macStrProc = textBox14.Text.Replace(":", "");//去掉“：”
-                byte[] macArray = strToHexByte(macStrProc);//转换为数值
-                Array.Copy(macArray, SendReadParaPack.MacID, macArray.Length);
-
-                //数据长度
-                SendReadParaPack.DataLen = new byte[2];
-                SendReadParaPack.CommandData = "TestRecordLSta".GetFixLengthChar(14);
-                SendReadParaPack.DataLen[0] = 0;
-                SendReadParaPack.DataLen[1] = Convert.ToByte(SendReadParaPack.CommandData.Length);
-                //计算校验和
-                SendReadParaPack.Checksum = 0x00;  //校验和先初始化
-                //将参数结构反序列化为数组，方便计算校验和        
-                byte[] bytes = StructHelper.StuctToByte(SendReadParaPack);
-                SendReadParaPack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
-                //再次反序列化为数组
-                bytes = StructHelper.StuctToByte(SendReadParaPack);
-                //广播发送数组
-                myUdpClient.Send(bytes, bytes.Length, local);
-                richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ":  " + textBox1.Text + "测试开始直播..." + "\r\n";
-            }
-            else
-            {
-                MessageBox.Show("请双击左侧窗口中设备信息", "操作提示");
-            }
+            SendRecordCommand("TestRecordLSta", "测试开始直播...");
         }
         //测试停止直播
         private void button104_Click(object sender, EventArgs e)
         {
-            if (textBox16.Text != "")
-            {
-                //配置访问的IP地址，端口     
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
-
-                SendReadParamPackType SendReadParaPack;
-                //包头赋值
-                SendReadParaPack.Head = new byte[4];
-                SendReadParaPack.Head[0] = 0xaa;
-                SendReadParaPack.Head[1] = 0xbb;
-                SendReadParaPack.Head[2] = 0xcc;
-                SendReadParaPack.Head[3] = 0xdd;
-                //指令值
-                SendReadParaPack.Command = 0xB0;
-                //MAC
-                SendReadParaPack.MacID = new byte[6];
-                string macStrProc = textBox14.Text.Replace(":", "");//去掉“：”
-                byte[] macArray = strToHexByte(macStrProc);//转换为数值
-                Array.Copy(macArray, SendReadParaPack.MacID, macArray.Length);
-
-                //数据长度
-                SendReadParaPack.DataLen = new byte[2];
-                SendReadParaPack.CommandData = "TestRecordLStp".GetFixLengthChar(14);
-                SendReadParaPack.DataLen[0] = 0;
-                SendReadParaPack.DataLen[1] = Convert.ToByte(SendReadParaPack.CommandData.Length);
-                //计算校验和
-                SendReadParaPack.Checksum = 0x00;  //校验和先初始化
-                //将参数结构反序列化为数组，方便计算校验和        
-                byte[] bytes = StructHelper.StuctToByte(SendReadParaPack);
-                SendReadParaPack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
-                //再次反序列化为数组
-                bytes = StructHelper.StuctToByte(SendReadParaPack);
-                //广播发送数组
-                myUdpClient.Send(bytes, bytes.Length, local);
-                richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ":  " + textBox1.Text + "测试停止直播..." + "\r\n";
-            }
-            else
-            {
-                MessageBox.Show("请双击左侧窗口中设备信息", "操作提示");
-            }
+            SendRecordCommand("TestRecordLStp", "测试停止直播...");
         }
         //测试自动导播
         private void button103_Click(object sender, EventArgs e)
         {
-            if (textBox16.Text != "")
-            {
-                //配置访问的IP地址，端口     
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
-
-                SendReadParamPackType SendReadParaPack;
-                //包头赋值
-                SendReadParaPack.Head = new byte[4];
-                SendReadParaPack.Head[0] = 0xaa;
-                SendReadParaPack.Head[1] = 0xbb;
-                SendReadParaPack.Head[2] = 0xcc;
-                SendReadParaPack.Head[3] = 0xdd;
-                //指令值
-                SendReadParaPack.Command = 0xB0;
-                //MAC
-                SendReadParaPack.MacID = new byte[6];
-                string macStrProc = textBox14.Text.Replace(":", "");//去掉“：”
-                byte[] macArray = strToHexByte(macStrProc);//转换为数值
-                Array.Copy(macArray, SendReadParaPack.MacID, macArray.Length);
-
-                //数据长度
-                SendReadParaPack.DataLen = new byte[2];
-                SendReadParaPack.CommandData = "TestRecordAuto".GetFixLengthChar(14);
-                SendReadParaPack.DataLen[0] = 0;
-                SendReadParaPack.DataLen[1] = Convert.ToByte(SendReadParaPack.CommandData.Length);
-                //计算校验和
-                SendReadParaPack.Checksum = 0x00;  //校验和先初始化
-                //将参数结构反序列化为数组，方便计算校验和        
-                byte[] bytes = StructHelper.StuctToByte(SendReadParaPack);
-                SendReadParaPack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
-                //再次反序列化为数组
-                bytes = StructHelper.StuctToByte(SendReadParaPack);
-                //广播发送数组
-                myUdpClient.Send(bytes, bytes.Length, local);
-                richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ":  " + textBox1.Text + "测试自动导播..." + "\r\n";
-            }
-            else
-            {
-                MessageBox.Show("请双击左侧窗口中设备信息", "操作提示");
-            }
+            SendRecordCommand("TestRecordAuto", "测试自动导播...");
         }
         //测试手动导播
         private void button102_Click(object sender, EventArgs e)
         {
-            if (textBox16.Text != "")
-            {
-                //配置访问的IP地址，端口     
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
-
-                SendReadParamPackType SendReadParaPack;
-                //包头赋值
-                SendReadParaPack.Head = new byte[4];
-                SendReadParaPack.Head[0] = 0xaa;
-                SendReadParaPack.Head[1] = 0xbb;
-                SendReadParaPack.Head[2] = 0xcc;
-                SendReadParaPack.Head[3] = 0xdd;
-                //指令值
-                SendReadParaPack.Command = 0xB0;
-                //MAC
-                SendReadParaPack.MacID = new byte[6];
-                string macStrProc = textBox14.Text.Replace(":", "");//去掉“：”
-                byte[] macArray = strToHexByte(macStrProc);//转换为数值
-                Array.Copy(macArray, SendReadParaPack.MacID, macArray.Length);
-
-                //数据长度
-                SendReadParaPack.DataLen = new byte[2];
-                SendReadParaPack.CommandData = "TestRecordManu".GetFixLengthChar(14);
-                SendReadParaPack.DataLen[0] = 0;
-                SendReadParaPack.DataLen[1] = Convert.ToByte(SendReadParaPack.CommandData.Length);
-                //计算校验和
-                SendReadParaPack.Checksum = 0x00;  //校验和先初始化
-                //将参数结构反序列化为数组，方便计算校验和        
-                byte[] bytes = StructHelper.StuctToByte(SendReadParaPack);
-                SendReadParaPack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
-                //再次反序列化为数组
-                bytes = StructHelper.StuctToByte(SendReadParaPack);
-                //广播发送数组
-                myUdpClient.Send(bytes, bytes.Length, local);
-                richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ":  " + textBox1.Text + "测试手动导播..." + "\r\n";
-            }
-            else
-            {
-                MessageBox.Show("请双击左侧窗口中设备信息", "操作提示");
-            }
+            SendRecordCommand("TestRecordManu", "测试手动导播...");
         }
         //测试教师画面
         private void button109_Click(object sender, EventArgs e)
         {
-            if (textBox16.Text != "")
-            {
-                //配置访问的IP地址，端口     
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
-
-                SendReadParamPackType SendReadParaPack;
-                //包头赋值
-                SendReadParaPack.Head = new byte[4];
-                SendReadParaPack.Head[0] = 0xaa;
-                SendReadParaPack.Head[1] = 0xbb;
-                SendReadParaPack.Head[2] = 0xcc;
-                SendReadParaPack.Head[3] = 0xdd;
-                //指令值
-                SendReadParaPack.Command = 0xB0;
-                //MAC
-                SendReadParaPack.MacID = new byte[6];
-                string macStrProc = textBox14.Text.Replace(":", "");//去掉“：”
-                byte[] macArray = strToHexByte(macStrProc);//转换为数值
-                Array.Copy(macArray, SendReadParaPack.MacID, macArray.Length);
-
-                //数据长度
-                SendReadParaPack.DataLen = new byte[2];
-                SendReadParaPack.CommandData = "TestRecordTech".GetFixLengthChar(14);
-                SendReadParaPack.DataLen[0] = 0;
-                SendReadParaPack.DataLen[1] = Convert.ToByte(SendReadParaPack.CommandData.Length);
-                //计算校验和
-                SendReadParaPack.Checksum = 0x00;  //校验和先初始化
-                //将参数结构反序列化为数组，方便计算校验和        
-                byte[] bytes = StructHelper.StuctToByte(SendReadParaPack);
-                SendReadParaPack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
-                //再次反序列化为数组
-                bytes = StructHelper.StuctToByte(SendReadParaPack);
-                //广播发送数组
-                myUdpClient.Send(bytes, bytes.Length, local);
-                richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ":  " + textBox1.Text + "测试教师画面..." + "\r\n";
-            }
-            else
-            {
-                MessageBox.Show("请双击左侧窗口中设备信息", "操作提示");
-            }
+            SendRecordCommand("TestRecordTech", "测试教师画面...");
         }
         //测试学生画面
         private void button108_Click(object sender, EventArgs e)
         {
-            if (textBox16.Text != "")
-            {
-                //配置访问的IP地址，端口     
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
-
-                SendReadParamPackType SendReadParaPack;
-                //包头赋值
-                SendReadParaPack.Head = new byte[4];
-                SendReadParaPack.Head[0] = 0xaa;
-                SendReadParaPack.Head[1] = 0xbb;
-                SendReadParaPack.Head[2] = 0xcc;
-                SendReadParaPack.Head[3] = 0xdd;
-                //指令值
-                SendReadParaPack.Command = 0xB0;
-                //MAC
-                SendReadParaPack.MacID = new byte[6];
-                string macStrProc = textBox14.Text.Replace(":", "");//去掉“：”
-                byte[] macArray = strToHexByte(macStrProc);//转换为数值
-                Array.Copy(macArray, SendReadParaPack.MacID, macArray.Length);
-
-                //数据长度
-                SendReadParaPack.DataLen = new byte[2];
-                SendReadParaPack.CommandData = "TestRecordStud".GetFixLengthChar(14);
-                SendReadParaPack.DataLen[0] = 0;
-                SendReadParaPack.DataLen[1] = Convert.ToByte(SendReadParaPack.CommandData.Length);
-                //计算校验和
-                SendReadParaPack.Checksum = 0x00;  //校验和先初始化
-                //将参数结构反序列化为数组，方便计算校验和        
-                byte[] bytes = StructHelper.StuctToByte(SendReadParaPack);
-                SendReadParaPack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
-                //再次反序列化为数组
-                bytes = StructHelper.StuctToByte(SendReadParaPack);
-                //广播发送数组
-                myUdpClient.Send(bytes, bytes.Length, local);
-                richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ":  " + textBox1.Text + "测试学生画面..." + "\r\n";
-            }
-            else
-            {
-                MessageBox.Show("请双击左侧窗口中设备信息", "操作提示");
-            }
+            SendRecordCommand("TestRecordStud", "测试学生画面...");
         }
         //测试电脑画面
         private void button107_Click(object sender, EventArgs e)
         {
-            if (textBox16.Text != "")
-            {
-                //配置访问的IP地址，端口     
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
-
-                SendReadParamPackType SendReadParaPack;
-                //包头赋值
-                SendReadParaPack.Head = new byte[4];
-                SendReadParaPack.Head[0] = 0xaa;
-                SendReadParaPack.Head[1] = 0xbb;
-                SendReadParaPack.Head[2] = 0xcc;
-                SendReadParaPack.Head[3] = 0xdd;
-                //指令值
-                SendReadParaPack.Command = 0xB0;
-                //MAC
-                SendReadParaPack.MacID = new byte[6];
-                string macStrProc = textBox14.Text.Replace(":", "");//去掉“：”
-                byte[] macArray = strToHexByte(macStrProc);//转换为数值
-                Array.Copy(macArray, SendReadParaPack.MacID, macArray.Length);
-
-                //数据长度
-                SendReadParaPack.DataLen = new byte[2];
-                SendReadParaPack.CommandData = "TestRecordComp".GetFixLengthChar(14);
-                SendReadParaPack.DataLen[0] = 0;
-                SendReadParaPack.DataLen[1] = Convert.ToByte(SendReadParaPack.CommandData.Length);
-                //计算校验和
-                SendReadParaPack.Checksum = 0x00;  //校验和先初始化
-                //将参数结构反序列化为数组，方便计算校验和        
-                byte[] bytes = StructHelper.StuctToByte(SendReadParaPack);
-                SendReadParaPack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
-                //再次反序列化为数组
-                bytes = StructHelper.StuctToByte(SendReadParaPack);
-                //广播发送数组
-                myUdpClient.Send(bytes, bytes.Length, local);
-                richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ":  " + textBox1.Text + "测试电脑画面..." + "\r\n";
-            }
-            else
-            {
-                MessageBox.Show("请双击左侧窗口中设备信息", "操作提示");
-            }
+            SendRecordCommand("TestRecordComp", "测试电脑画面...");
         }
         //测试扩展控制1
         private void button106_Click(object sender, EventArgs e)
         {
-            if (textBox16.Text != "")
-            {
-                //配置访问的IP地址，端口     
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
-
-                SendReadParamPackType SendReadParaPack;
-                //包头赋值
-                SendReadParaPack.Head = new byte[4];
-                SendReadParaPack.Head[0] = 0xaa;
-                SendReadParaPack.Head[1] = 0xbb;
-                SendReadParaPack.Head[2] = 0xcc;
-                SendReadParaPack.Head[3] = 0xdd;
-                //指令值
-                SendReadParaPack.Command = 0xB0;
-                //MAC
-                SendReadParaPack.MacID = new byte[6];
-                string macStrProc = textBox14.Text.Replace(":", "");//去掉“：”
-                byte[] macArray = strToHexByte(macStrProc);//转换为数值
-                Array.Copy(macArray, SendReadParaPack.MacID, macArray.Length);
-
-                //数据长度
-                SendReadParaPack.DataLen = new byte[2];
-                SendReadParaPack.CommandData = "TestRecordExp1".GetFixLengthChar(14);
-                SendReadParaPack.DataLen[0] = 0;
-                SendReadParaPack.DataLen[1] = Convert.ToByte(SendReadParaPack.CommandData.Length);
-                //计算校验和
-                SendReadParaPack.Checksum = 0x00;  //校验和先初始化
-                //将参数结构反序列化为数组，方便计算校验和        
-                byte[] bytes = StructHelper.StuctToByte(SendReadParaPack);
-                SendReadParaPack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
-                //再次反序列化为数组
-                bytes = StructHelper.StuctToByte(SendReadParaPack);
-                //广播发送数组
-                myUdpClient.Send(bytes, bytes.Length, local);
-                richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ":  " + textBox1.Text + "测试录制扩展控制1..." + "\r\n";
-            }
-            else
-            {
-                MessageBox.Show("请双击左侧窗口中设备信息", "操作提示");
-            }
+            SendRecordCommand("TestRecordExp1", "测试录制扩展控制1...");
         }
         //测试扩展控制2
         private void button110_Click(object sender, EventArgs e)
         {
-            if (textBox16.Text != "")
-            {
-                //配置访问的IP地址，端口     
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
-
-                SendReadParamPackType SendReadParaPack;
-                //包头赋值
-                SendReadParaPack.Head = new byte[4];
-                SendReadParaPack.Head[0] = 0xaa;
-                SendReadParaPack.Head[1] = 0xbb;
-                SendReadParaPack.Head[2] = 0xcc;
-                SendReadParaPack.Head[3] = 0xdd;
-                //指令值
-                SendReadParaPack.Command = 0xB0;
-                //MAC
-                SendReadParaPack.MacID = new byte[6];
-                string macStrProc = textBox14.Text.Replace(":", "");//去掉“：”
-                byte[] macArray = strToHexByte(macStrProc);//转换为数值
-                Array.Copy(macArray, SendReadParaPack.MacID, macArray.Length);
-
-                //数据长度
-                SendReadParaPack.DataLen = new byte[2];
-                SendReadParaPack.CommandData = "TestRecordExp2".GetFixLengthChar(14);
-                SendReadParaPack.DataLen[0] = 0;
-                SendReadParaPack.DataLen[1] = Convert.ToByte(SendReadParaPack.CommandData.Length);
-                //计算校验和
-                SendReadParaPack.Checksum = 0x00;  //校验和先初始化
-                //将参数结构反序列化为数组，方便计算校验和        
-                byte[] bytes = StructHelper.StuctToByte(SendReadParaPack);
-                SendReadParaPack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
-                //再次反序列化为数组
-                bytes = StructHelper.StuctToByte(SendReadParaPack);
-                //广播发送数组
-                myUdpClient.Send(bytes, bytes.Length, local);
-                richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ":  " + textBox1.Text + "测试录制扩展控制2..." + "\r\n";
-            }
-            else
-            {
-                MessageBox.Show("请双击左侧窗口中设备信息", "操作提示");
-            }
+            SendRecordCommand("TestRecordExp2", "测试录制扩展控制2...");
         }
         //测试扩展控制3
         private void button111_Click(object sender, EventArgs e)
         {
-            if (textBox16.Text != "")
-            {
-
-                ////配置访问的IP地址，端口     
-                //IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
-
-                //SendReadParamPackType SendReadParaPack;
-                ////包头赋值
-                //SendReadParaPack.Head = new byte[4];
-                //SendReadParaPack.Head[0] = 0xaa;
-                //SendReadParaPack.Head[1] = 0xbb;
-                //SendReadParaPack.Head[2] = 0xcc;
-                //SendReadParaPack.Head[3] = 0xdd;
-                ////指令值
-                //SendReadParaPack.Command = 0xB0;
-                ////MAC
-                //SendReadParaPack.MacID = new byte[6];
-                //string macStrProc = textBox14.Text.Replace(":", "");//去掉“：”
-                //byte[] macArray = strToHexByte(macStrProc);//转换为数值
-                //Array.Copy(macArray, SendReadParaPack.MacID, macArray.Length);
-
-                ////数据长度
-                //SendReadParaPack.DataLen = new byte[2];
-                //SendReadParaPack.CommandData = "TestRecordExp3".GetFixLengthChar(14);
-                //SendReadParaPack.DataLen[0] = 0;
-                //SendReadParaPack.DataLen[1] = Convert.ToByte(SendReadParaPack.CommandData.Length);
-                ////计算校验和
-                //SendReadParaPack.Checksum = 0x00;  //校验和先初始化
-                ////将参数结构反序列化为数组，方便计算校验和        
-                //byte[] bytes = StructHelper.StuctToByte(SendReadParaPack);
-                //SendReadParaPack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
-                ////再次反序列化为数组
-                //bytes = StructHelper.StuctToByte(SendReadParaPack);
-                ////广播发送数组
-                //myUdpClient.Send(bytes, bytes.Length, local);
-                //richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ":  " + textBox1.Text + "测试录制扩展控制3..." + "\r\n";
-            }
-            else
+            if (textBox16.Text == "")
             {
                 MessageBox.Show("请双击左侧窗口中设备信息", "操作提示");
             }
@@ -5030,90 +4516,12 @@ namespace ISITnetTool
         //测试录播开机
         private void button113_Click(object sender, EventArgs e)
         {
-            if (textBox16.Text != "")
-            {
-                //配置访问的IP地址，端口     
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
-
-                SendReadParamPackType SendReadParaPack;
-                //包头赋值
-                SendReadParaPack.Head = new byte[4];
-                SendReadParaPack.Head[0] = 0xaa;
-                SendReadParaPack.Head[1] = 0xbb;
-                SendReadParaPack.Head[2] = 0xcc;
-                SendReadParaPack.Head[3] = 0xdd;
-                //指令值
-                SendReadParaPack.Command = 0xB0;
-                //MAC
-                SendReadParaPack.MacID = new byte[6];
-                string macStrProc = textBox14.Text.Replace(":", "");//去掉“：”
-                byte[] macArray = strToHexByte(macStrProc);//转换为数值
-                Array.Copy(macArray, SendReadParaPack.MacID, macArray.Length);
-
-                //数据长度
-                SendReadParaPack.DataLen = new byte[2];
-                SendReadParaPack.CommandData = "TestRecordTurn".GetFixLengthChar(14);
-                SendReadParaPack.DataLen[0] = 0;
-                SendReadParaPack.DataLen[1] = Convert.ToByte(SendReadParaPack.CommandData.Length);
-                //计算校验和
-                SendReadParaPack.Checksum = 0x00;  //校验和先初始化
-                //将参数结构反序列化为数组，方便计算校验和        
-                byte[] bytes = StructHelper.StuctToByte(SendReadParaPack);
-                SendReadParaPack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
-                //再次反序列化为数组
-                bytes = StructHelper.StuctToByte(SendReadParaPack);
-                //广播发送数组
-                myUdpClient.Send(bytes, bytes.Length, local);
-                richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ":  " + textBox1.Text + "测试录播开机..." + "\r\n";
-            }
-            else
-            {
-                MessageBox.Show("请双击左侧窗口中设备信息", "操作提示");
-            }
+            SendRecordCommand("TestRecordTurn", "测试录播开机...");
         }
         //测试录播关机
         private void button112_Click(object sender, EventArgs e)
         {
-            if (textBox16.Text != "")
-            {
-                //配置访问的IP地址，端口     
-                IPEndPoint local = new IPEndPoint(IPAddress.Parse("255.255.255.255"), int.Parse("8015"));
-
-                SendReadParamPackType SendReadParaPack;
-                //包头赋值
-                SendReadParaPack.Head = new byte[4];
-                SendReadParaPack.Head[0] = 0xaa;
-                SendReadParaPack.Head[1] = 0xbb;
-                SendReadParaPack.Head[2] = 0xcc;
-                SendReadParaPack.Head[3] = 0xdd;
-                //指令值
-                SendReadParaPack.Command = 0xB0;
-                //MAC
-                SendReadParaPack.MacID = new byte[6];
-                string macStrProc = textBox14.Text.Replace(":", "");//去掉“：”
-                byte[] macArray = strToHexByte(macStrProc);//转换为数值
-                Array.Copy(macArray, SendReadParaPack.MacID, macArray.Length);
-
-                //数据长度
-                SendReadParaPack.DataLen = new byte[2];
-                SendReadParaPack.CommandData = "TestRecordRoff".GetFixLengthChar(14);
-                SendReadParaPack.DataLen[0] = 0;
-                SendReadParaPack.DataLen[1] = Convert.ToByte(SendReadParaPack.CommandData.Length);
-                //计算校验和
-                SendReadParaPack.Checksum = 0x00;  //校验和先初始化
-                //将参数结构反序列化为数组，方便计算校验和        
-                byte[] bytes = StructHelper.StuctToByte(SendReadParaPack);
-                SendReadParaPack.Checksum = GetByteArrayChecksum(bytes, bytes.Length - 1);
-                //再次反序列化为数组
-                bytes = StructHelper.StuctToByte(SendReadParaPack);
-                //广播发送数组
-                myUdpClient.Send(bytes, bytes.Length, local);
-                richTextBox1.Text += DateTime.Now.ToString("HH:mm:ss") + ":  " + textBox1.Text + "测试录播关机..." + "\r\n";
-            }
-            else
-            {
-                MessageBox.Show("请双击左侧窗口中设备信息", "操作提示");
-            }
+            SendRecordCommand("TestRecordRoff", "测试录播关机...");
         }
 
         private void button61_Click(object sender, EventArgs e)
